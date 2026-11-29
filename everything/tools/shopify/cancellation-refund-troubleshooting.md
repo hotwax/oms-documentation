@@ -156,6 +156,23 @@ For a historical comparison, match on order, source status ID and expected subsc
 
 **Source scope:** Reviewed OMS v3.3.8 and Maarg Util v4.3.6. The procedure does not establish the installed versions or the delivery behavior of other releases. No authenticated walkthrough or replay was performed.
 
+## When A Cancelled Order May Already Have Shipped
+
+Use this read-only check when the channel shows a cancellation or refund but OMS, the ERP, or the warehouse still shows a shipment. Check the physical parcel separately from the order and payment. A synced cancellation does not establish that the warehouse stopped a parcel that was already being processed.
+
+1. In Shopify Admin, open **Orders**, select the exact order, and review the order timeline, refunded lines and quantities, payment transactions, and each affected fulfillment. In HotWax, open the mapped order and compare its affected lines, shipment, source facility, and tracking. Match the records before comparing statuses; one order can have multiple parcels.
+2. In NetSuite, open the linked sales order's **Item Fulfillment** and compare the fulfilled items, quantities, location, and package tracking. When Pick, Pack, and Ship is enabled, use **Shipping > Shipping > Fulfill Orders > List** to find item fulfillments by status if needed. A tracking number can exist before carrier handoff. See [NetSuite's Pick, Pack, and Ship guide](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1230473.html) and [shipping integration settings](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1265431.html).
+3. Compare the cancellation, warehouse handoff, and first carrier possession scan for the same parcel in one time zone. Use the carrier's tracking history, not only the latest status. For example, FedEx distinguishes **Label created** from **We have your package** in its [tracking status guide](https://www.fedex.com/en-us/tracking/guide-for-tracking-managing-deliveries.html). No scan is not proof that the parcel is still on site; confirm with the shipping facility if the history is missing or ambiguous.
+
+| Matched Evidence | Who Should Verify The Next Step |
+| --- | --- |
+| Warehouse confirms the parcel is still on site | Shipping owner verifies whether it was held before handoff. Record the physical location and affected quantities. |
+| Carrier confirms possession and the parcel is still in transit | Shipping owner checks whether the shipment qualifies for an intercept or return to sender. Treat it as pending until the carrier confirms the outcome. |
+| Carrier confirms delivery | Escalate to the order and fulfillment owners for the approved customer and inventory handling process. Compare actual refund transactions separately. |
+| Tracking, shipment lines, or event times do not match | Reconcile the parcel mapping with warehouse evidence before classifying the shipment or refund. |
+
+See [Shopify's cancellation guidance](https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders) for the distinction between cancelling in Shopify and following up with a fulfillment service. Do not cancel again, replay a feed, void a label, issue another refund, or adjust stock simply because statuses disagree. This subsection is based on provider documentation and the existing read-only OMS record checks; it has not been reproduced in an authenticated demo.
+
 ## Escalation Checklist
 
 Share through the approved private support channel:
