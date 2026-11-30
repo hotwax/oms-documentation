@@ -129,7 +129,7 @@ For the **modern batch route in NetSuite connector v3.6.3**, compare these stage
 | Observation | Read-only check and boundary |
 | --- | --- |
 | Customer absent from the customer batch | Read the producer's configured `dueViewName`. When it uses `NetSuiteCustomerDueView`, its required `SHOPIFY_CUST_ID` join can exclude an OMS party without that identification before this producer prepares a customer request. The view has other eligibility conditions too; one identifier alone does not prove selection. This is a customer-producer condition, not a universal order-rule filter. |
-| Order reports that its bill-to customer has no NetSuite customer yet | Confirm `customerServiceName`. The default party-based service looks for the active bill-to party's `NETSUITE_CUSTOMER_ID`; when no matching identification row is found, it returns a wait rather than preparing that order for submission. Follow the corresponding customer selection, request, result and saved identification. A successful job wrapper alone does not establish that this customer was accepted. |
+| Order reports that its bill-to customer has no NetSuite customer yet | Confirm `customerServiceName`. The default party-based service looks for the party linked by the currently effective bill-to role and reads its `NETSUITE_CUSTOMER_ID`; when no matching identification row is found, it returns a wait rather than preparing that order for submission. Follow the corresponding customer selection, request, result and saved identification. A successful job wrapper alone does not establish that this customer was accepted. |
 | Facility-based customer resolution is configured | Inspect the selling facility's `DEFAULT_B2C_CUSTOMER` relationship and the related party's external ID. This alternative does not require each shopper to become a NetSuite customer. A missing required facility customer is an error, not the default shopper-customer wait. Do not create a shopper mapping or switch customer services as a diagnostic test. |
 | NetSuite rejects a customer/entity reference | Preserve the exact failed field and the actual ID sent. Ask the destination owner to verify whether that ID still identifies the intended customer in the correct account, including any merge or inactivation. The error alone does not prove a merge or identify the replacement. Compare current party identity, saved order identity and the attempt's payload separately. |
 
@@ -148,6 +148,16 @@ For one affected order, collect this evidence privately using [Entity Inspection
 5. The customer reference actually sent in the affected attempt, its configured message remote/account, and the destination owner's confirmation of the intended customer and any already-created transaction.
 
 Do not match customers by a similar name or email address, select an arbitrary duplicate identification, create or merge customers, edit identifiers, remove synchronization history or replay a file to test a theory. The integration and destination owners must decide any correction and recovery scope after resolving identity and previous outcomes. Reuse the bounded verification below; a smaller pending count is not sufficient.
+
+#### When The Order Points To A Disabled Or Duplicate Customer
+
+Open the exact order in OMS and confirm its source shop, order ID and sales channel. In [Entity Inspection](../maarg/entity-inspection.md), look at the current bill-to role and its party separately. An effective role can still point at a disabled party. The reviewed v3.6.3 party-based lookup joins identifiers by the role's party ID; it does not look for another party with the same Shopify ID or check whether the linked party is enabled.
+
+- **Linked party has no NetSuite identification:** For the party-based route, verify whether the record waited at customer resolution. Note the linked party's status and identifiers, then compare any other candidate's Shopify ID in the same shop and NetSuite customer ID in the same destination account. An enabled candidate is not proof the order used it.
+- **More than one candidate matches:** Keep all candidates in the private handoff and get the integration owner to confirm the intended party. Do not choose by enabled status, recency, name or email alone.
+- **Customer mapping is present, but the order is missing:** For a POS order with shipped lines, verify the order's channel, line fulfillment method and selling or fulfilling facility against the actual export rule. Then trace [selection, processing and acknowledgement](#3-follow-the-order-from-selection-to-processing) for that exact order. An empty OMS NetSuite order ID does not prove the destination has no order. Search the correct NetSuite account using the exact mapped external order reference before considering a retry.
+
+Do not treat a broad Shopify order refresh as a targeted customer correction. Confirm the scope of the supported repair and the destination outcome first; this procedure makes no changes.
 
 ## 5. Handle Failed Saves And Unknown Outcomes
 
