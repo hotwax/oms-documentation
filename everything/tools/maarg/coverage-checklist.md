@@ -109,6 +109,8 @@ The complete related product-operation and console pages were read, and their ni
 
 This batch leaves the platform status/count refresh in draft PR #1912 and the native-transfer workflow in draft PR #1913 unchanged. Next priorities: approved runtime checks for Draft and archived/custom-filter cases, targeted partial or unknown outcomes, products with more than 250 variants, and identifier conflicts; safe count/receiving corrections; and source-backed fulfillment-queue diagnosis. Reports remain leads rather than reproduced defects.
 
+**Identifier verification follow-up: December 1, 2026.** Added a [selected-sync barcode diagnostic](../shopify/product-sync.md#a-selected-sync-completed-but-a-barcode-still-returns-no-product). It distinguishes the source barcode, mapping, active identifier, import history and search, and separates existing file errors from catalog recovery. Source-verified against Shopify OMS Bridge v2.5.26, declared in Maarg v5.5.41. The demo was not available for a new runtime check or screenshot. Keep the approved synthetic blank-active-identifier versus matching-history test and installed-version verification open.
+
 ## Verification Standard For Future Updates
 
 A workflow is ready to call **runtime-verified** only when its actual steps, resulting state, and meaningful failure case have been checked in an appropriate environment. Otherwise label it **source-verified** or **UI-observed**, state the runtime version, and describe exactly what remains untested. Never create production data, rerun an integration, change access, alter a schema, or expose private information solely to obtain a screenshot.

@@ -185,6 +185,17 @@ The recent dashboard uses bounded cached windows. **No completed sync**, zero er
 
 For deeper message evidence use [Investigate system messages](../maarg/system-messages.md). Do not expose full message text or credentials while escalating.
 
+### A selected sync completed but a barcode still returns no product
+
+The **Synced** count is for products processed, not variants or identifier values changed. Use the exact variant, not just its parent style, to find where the result diverges.
+
+1. In Shopify Admin, open the affected variant. Record its exact SKU and barcode for the intended shop, including any leading zeros.
+2. In Company, use **Shopify → Product Sync** to locate the shop and review the selected-product result and **View mappings**. Confirm the Shopify variant maps to the intended OMS variant. A product title match is not enough.
+3. Open the mapped variant in the Products app and inspect its current identifiers. Compare the active UPC with Shopify. If the value is present and correct but search still finds nothing, check exact identifier lookup separately from catalog search before escalating a possible indexing issue.
+4. If the current UPC is blank but the last imported value already matches Shopify, report both observations. A sync that compares incoming values with earlier import history can see no change and leave the current field blank. Do not repeat the import or recreate the variant just to test it.
+
+Escalate the exact shop, variant, mapping, current value and observed lookup result to the catalog owner. A catalog correction and a previously failed file are separate checks. Verify any approved correction with an exact lookup; inspect the original failed row before considering a file reupload.
+
 ### Broader recovery needs a separate decision
 
 | Action | Scope and limitation |
