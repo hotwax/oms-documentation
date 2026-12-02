@@ -167,3 +167,7 @@ The [fulfillment and billing guide](../shopify/fulfillment-status-troubleshootin
 Reviewed NetSuite connector 3.6.6 against the earlier 3.6.5 join and confirmed the correction in 3.3.17. Maarg v6.6.8.1 and v6.3.34.1 declare those respective corrected connector versions outside their default OMS suites. Latest by publication is still v5.5.30.1 (November 20, 2026, 19:03:31 UTC), which declares optional NetSuite 2.6.7. Active manifests exclude commented entries; none establishes installation or an active route.
 
 No authenticated fulfillment, fixture, screenshot, or action was performed. Keep approved mismatched-line-ID, count mismatch, missing OMS ID and successful shipment fixtures, historical reconciliation and deployed execution evidence on the backlog along with prior coverage.
+
+## POS Exchange Cutoff Backfill: December 2, 2026
+
+The [fulfillment and billing guide](../shopify/fulfillment-status-troubleshooting.md#trace-a-pos-exchange-across-a-rollout-cutoff) now shows how to separate the original sale, return eligibility, replacement fulfillment, and financial records. It reuses the documented NetSuite returns lifecycle and existing Service Jobs and System Messages guides. Source/documentation review only; demo reached sign-in, so no installed version, screenshot, or transaction outcome was verified. Next: verify read-only fixtures on both sides of an approved cutoff using the configured timestamp, and check a replacement fulfillment independently of the original sale. Platform family count unchanged.
