@@ -9,7 +9,7 @@ Use this guide when a NetSuite transfer line is closed while OMS still shows wor
 Keep the investigation read-only. Do not reopen or cancel lines, receive again, post an adjustment, edit a cursor, or replay a file as a diagnostic test.
 
 {% hint style="info" %}
-**Source scope:** Reviewed on November 8, 2026 against NetSuite connector 3.3.11, Poorti 3.3.9, and OMS 3.3.8. The latest published Maarg distribution, 6.3.24, declares that NetSuite version as optional; its default suite does not include it. A declared version or seeded job does not establish an installed integration, enabled producer, schedule, or historical backfill. The authorized demo reached sign-in only, so the behavior below is source-verified, not runtime-tested.
+**Source scope:** Reviewed on November 8, 2026 against NetSuite connector 3.3.11, Poorti 3.3.9, and OMS 3.3.8. At the November 8 review, Maarg 6.3.24 was the latest published distribution and declared that NetSuite version as optional; its default suite did not include it. A declared version or seeded job does not establish an installed integration, enabled producer, schedule, or historical backfill. The authorized demo reached sign-in only, so the behavior below is source-verified, not runtime-tested.
 {% endhint %}
 
 ## 1. Identify The Line And Direction
@@ -44,6 +44,19 @@ For each affected line, compare the same units and time window:
 An order header summarizes multiple lines. Check every affected line; one closed or cancelled item does not establish that the whole order should be completed or cancelled.
 
 **Example:** Ten units were ordered, six are confirmed in OMS shipments with status `SHIPMENT_SHIPPED`, and two were already received. With no other changes, four units are unshipped and four of the shipped units remain to be reconciled as receipts. Cancelling the four unshipped units does not receive the other four or reverse the two saved receipts. These quantities are illustrative, not instructions to post a correction.
+
+### Review A Closeout Workbook Without Treating It As A Receipt
+
+Start in NetSuite at **Transactions > Inventory > Enter Transfer Orders > List**, and open the transfer in view mode. Compare its line IDs, Item Fulfillment and Item Receipt records with the linked shipments and saved receipts in OMS. Record the quantity still in transit for each line and the time you checked it. Use the spreadsheet to find candidates, not to establish current status.
+
+| What the sheet shows | What to verify in the live records |
+| --- | --- |
+| 10 ordered, 10 shown as received, header still Pending Receipt | Confirm the receipts are linked to the right lines and check the current header and both systems' statuses. A status mismatch alone is not a reason to receive again. |
+| 10 ordered, 6 shown as received | If only 6 were fulfilled, there may be no stock in transit. If 8 were fulfilled and 6 received, 2 still need reconciliation. Check the actual line quantities before deciding which case applies. |
+| No receipt is listed | Check whether there was an Item Fulfillment and whether the receiving site has the shipment. No receipt does not distinguish an unshipped line from a shipment still in transit. |
+| Closed or Received in NetSuite | Check OMS independently. Do not include the line in a new receiving batch solely because OMS still looks open. |
+
+[Oracle's transfer-order guidance](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2316558.html) requires zero in-transit quantity before a NetSuite line can close. Zero in transit is a prerequisite, not authorization to close a line. Keep any decision about store on-hand separate from receipt verification. For a bulk review, group verified candidates separately from shipment exceptions and unknowns; do not add quantities across duplicate rows or count the same transfer twice.
 
 ## 3. A NetSuite Closed Line Becomes Cancelled In OMS
 
