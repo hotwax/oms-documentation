@@ -8,6 +8,46 @@ Run sourcing rules on demand when a product change needs to affect sellable inve
 
 Use this workflow when HotWax Commerce publishes the affected inventory channel to Shopify. Identify the Shopify connection, its HotWax product store, the affected products and variants, and the Shopify location mapped to the channel.
 
+## How the workflow runs
+
+```mermaid
+flowchart TD
+    accTitle: How inventory rule changes reach Shopify
+    accDescr: Product changes enter HotWax through a Shopify bulk import, a selected-product sync, or a direct edit in Products. The rule group generates a CSV when settings change. Data Manager applies the file, and the channel publisher sends inventory adjustments to Shopify when the available quantity changes.
+
+    subgraph catalog["1. Bring the product change into HotWax"]
+        shopify["Save the change in Shopify"]
+        shopify -->|Regular update sync| request["HotWax queues and sends a bulk request"]
+        request --> exportFile["Shopify prepares the product export file"]
+        exportFile --> bulkImport["HotWax detects completion by webhook or polling and imports the file"]
+        shopify -->|Sync selected products| selected["HotWax fetches the selected products and variants directly"]
+        bulkImport --> saveCatalog["HotWax saves products, variants, and mapped calendar dates"]
+        selected --> saveCatalog
+        saveCatalog --> checkProduct["Confirm the new value in Products"]
+        editProducts["Save the change directly in Products"] --> checkProduct
+    end
+
+    subgraph rules["2. Generate and import the rule file"]
+        feeds["Check the Job Manager data feed and Company real-time push"]
+        feeds --> evaluate["Run now evaluates the rule group for the selected product store"]
+        evaluate -->|Settings changed| ruleFile["HotWax writes the changes to a CSV and queues it under IMP_ATP_PROD_FAC"]
+        evaluate -->|No settings changed| noFile["No rule file to import"]
+        ruleFile --> applyRules["Data Manager picks up the CSV and applies each row to the product and facility settings"]
+    end
+
+    subgraph publishing["3. Publish sellable inventory"]
+        capture["The enabled feed captures changes from the import"]
+        capture --> calculate["HotWax calculates the inventory change for the mapped Shopify location"]
+        calculate -->|Quantity changed| publish["The channel publisher batches and sends adjustments to Shopify"]
+        calculate -->|Quantity stays the same| noAdjustment["No Shopify adjustment is needed"]
+        publish --> verify["Check the delivery in Company and the available quantity in Shopify"]
+        noAdjustment --> verifyStock["Check the available quantity in Shopify"]
+    end
+
+    checkProduct --> feeds
+    applyRules --> capture
+```
+
 ## 1. Update the product
 
 Choose the system where you maintain the attribute used by the rule.
@@ -19,7 +59,7 @@ Choose the system where you maintain the attribute used by the rule.
 3. Start an update sync using either option:
    * **Sync the regular update window.** Open `Product sync jobs` > `Queue update requests`, then select `Run now`.
    * **Sync selected products.** Under `Custom request`, select `Sync specific products`. Find and select the affected products, then select `Sync selected products`.
-4. Follow `Track sync progress` through the HotWax import. Check the affected product or variant in the **Products** app before running the rule. For a launch date, check the `Launch` field in `Product calendar` for the correct product store. A populated variant metafield takes precedence over the product's mapped date.
+4. For the regular update sync, follow `Track sync progress` through `HotWax bulk import`. For selected products, check the `Selected product sync` card for how many products synced, failed, or were not found in Shopify. Confirm the affected product or variant in the **Products** app before running the rule. For a launch date, check the `Launch` field in `Product calendar` for the correct product store. A populated variant metafield takes precedence over the product's mapped date.
 
 <figure><img src="../../.gitbook/assets/shopify-product-sync-product-picker.jpg" alt="Company Product sync product picker with search, product checkboxes, and the Sync selected products button"><figcaption><p>Choose the Shopify products to import on demand.</p></figcaption></figure>
 
