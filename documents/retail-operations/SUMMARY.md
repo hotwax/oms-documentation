@@ -127,6 +127,7 @@
   * [Configure shipping rules](inventory/available-to-promise/shipping-rule.md)
   * [Review inventory and online ATP](inventory/available-to-promise/inventory.md)
   * [Schedule sourcing rules](inventory/available-to-promise/schedule-atp-rules.md)
+  * [Publish inventory rule changes to Shopify](inventory/available-to-promise/publish-inventory-rule-changes.md)
 * [Safety Stock](inventory/safety-stock/README.md)
   * [Set Bulk Safety Stock](inventory/safety-stock/set-bulk-safety-stock.md)
   * [Set Individual Safety Stock](inventory/safety-stock/set-individual-safety-stock.md)
