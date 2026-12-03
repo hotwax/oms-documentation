@@ -8,6 +8,21 @@ Run sourcing rules on demand when a product change needs to affect sellable inve
 
 Use this workflow when HotWax Commerce publishes the affected inventory channel to Shopify. Identify the Shopify connection, its HotWax product store, the affected products and variants, and the Shopify location mapped to the channel.
 
+## Workflow at a glance
+
+```mermaid
+flowchart TD
+    accTitle: Publish inventory rule changes to Shopify
+    accDescr: Update in Shopify and sync through Company, or update in Products. Then check the feeds, run the rules, and verify inventory in Shopify.
+    source{"Where do you update the product?"}
+    source -->|Shopify| shopify["Save in Shopify and sync in Company"]
+    source -->|HotWax| products["Save directly in Products"]
+    shopify --> feeds["Check the import feed in Job Manager and real-time push in Company"]
+    products --> feeds
+    feeds --> run["Run the rule group in Order Routing Rules"]
+    run --> verify["Confirm import and delivery, then verify stock in Shopify"]
+```
+
 ## 1. Update the product
 
 Choose the system where you maintain the attribute used by the rule.
