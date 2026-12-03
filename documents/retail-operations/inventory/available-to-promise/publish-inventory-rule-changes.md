@@ -33,12 +33,19 @@ For store-specific dates, open `Product calendar` instead. Confirm the product s
 
 ## 2. Check real-time inventory publishing
 
-1. In the HotWax OMS, go to `MDM` > `Configs` and locate `IMP_ATP_PROD_FAC` (Import ATP Product Facility). Have your OMS administrator confirm that its `enableDataFeed` setting is `Y`. The import uses this setting to emit events when it saves rule results. Some versions of the configuration screen do not expose this field, so the administrator may need to verify it in the instance configuration.
-2. In **Company**, open `Shopify` > your connection > `Inventory sync` > `Event Feeds`.
-3. Verify that `Push realtime events to` the selected shop is enabled and that `Channel events` shows `Real-time push`. Under `Event sources`, confirm that the `Channel` toggle is on for `Shopify Product Facility Audit Event`.
-4. In `Channels & Jobs`, confirm the channel points to the intended Shopify location and its publisher is active.
+### Turn on the rule import's data feed in Job Manager
 
-The `Channel events` setting applies to every Shopify connection on the OMS. If it needs to be enabled, follow the [real-time controls setup](../../../system-admin/administration/company/manage-shopify-inventory-sync.md#manage-real-time-controls) with your OMS administrator before running the rules. Enabling the feed requires restarting every OMS node so it can capture changes.
+1. In the **Job Manager** app, open `MDM` > `Manual uploads`.
+2. Search for `IMP_ATP_PROD_FAC` (Import ATP Product Facility). Select `Start Import` on its card to open the configuration.
+3. In the `Configuration` card, check that `Data feed` is `Enabled`. If it is off, select `Edit`, set `Data feed` to `Enabled`, and select `Save`. The enabled feed allows the rule import to send inventory change events.
+
+### Check channel publishing in Company
+
+1. In **Company**, open `Shopify` > your connection > `Inventory sync` > `Event Feeds`.
+2. Verify that `Push realtime events to` the selected shop is enabled and that `Channel events` shows `Real-time push`. Under `Event sources`, confirm that the `Channel` toggle is on for `Shopify Product Facility Audit Event`.
+3. In `Channels & Jobs`, confirm the channel points to the intended Shopify location and its publisher is active.
+
+The `Channel events` setting applies to every Shopify connection on the same HotWax instance. If you enable it, wait for your administrator to confirm the required restart before running the rules. See [Manage real-time controls](../../../system-admin/administration/company/manage-shopify-inventory-sync.md#manage-real-time-controls).
 
 ## 3. Run the sourcing rules
 
