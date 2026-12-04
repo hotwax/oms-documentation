@@ -71,6 +71,7 @@ This is guide-presence coverage, not a claim that the whole manual is complete o
 These pages contain useful domain-specific detail. They should remain the primary source for that detail rather than being copied into each platform guide.
 
 - [Shopify product sync](../shopify/product-sync.md): configuration, shared/per-shop job responsibilities, the message-to-MDM pipeline, and legacy migration
+- [Shopify order edit readback](../shopify/order-edit-readback.md): source-reviewed checks for independent edit types and warehouse acknowledgment; deployed and sandbox behavior remain unverified
 - [Unigate email integration](../unigate/email-integration.md): tenant onboarding, provider configuration, credentials, and validation
 - [Custom webhook mechanism](../../knowledge-base/custom-webhook-mechanism.md): business event, DataDocument, DataFeed, and message architecture
 - [Post-migration sanity checks](../../monitoring/README.md): cross-platform checks; use the generic Maarg runbooks for screen-level investigation and obtain specific approval for changes
