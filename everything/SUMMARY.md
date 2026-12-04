@@ -96,6 +96,7 @@
 * [Shopify](tools/shopify/README.md)
   * [How to Access Shopify POS APP](tools/shopify/README.md)
   * [How to Create Draft Order in Shopify](tools/shopify/draft-order.md)
+  * [Verify Shopify order edits before fulfillment](tools/shopify/order-edit-readback.md)
   * [Shopify product sync](tools/shopify/product-sync.md)
   * [Investigate Shopify Transfer Sync](tools/shopify/transfer-sync-troubleshooting.md)
   * [Fulfillment And Invoice Status Troubleshooting](tools/shopify/fulfillment-status-troubleshooting.md)
