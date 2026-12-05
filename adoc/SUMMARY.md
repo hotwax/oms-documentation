@@ -28,4 +28,5 @@
 
 ## Troubleshooting
 * [Order Approval](troubleshooting/orderApproval.md)
+* [Retry a Retail Pro message](troubleshooting/retry-retail-pro-messages.md)
 * [Report](troubleshooting/report.md)
