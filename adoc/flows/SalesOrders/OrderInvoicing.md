@@ -23,3 +23,5 @@ When an order is fulfilled from multiple stores, HotWax elects an `invoicing sto
 ## Inventory transfers to the invoicing store
 
 HotWax uses the `Manual Slip` API endpoint in RetailPro to compensate for inventory that was invoiced from the `invoicing store` but was actually shipped from another store. The actual shipping store is used as the origin store for the inventory transfer and the invoicing store is used as the destination store when executing the inventory transfer. When the inventory transfer is complete, the inventory levels in RetailPro are once again accurate to what is available in HotWax.
+
+If a Retail Pro invoice or transfer fails in Job Manager, see [Retry a Retail Pro message](../../troubleshooting/retry-retail-pro-messages.md).
