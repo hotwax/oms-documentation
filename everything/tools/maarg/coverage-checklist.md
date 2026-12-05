@@ -177,3 +177,9 @@ Retain approved synthetic intermediate-zero, per-entry rejection, unknown respon
 ## Stock Rejection Evidence: November 27, 2026
 
 The [inventory comparison guide](../order-flow/inventory-comparison.md#when-a-store-rejects-an-assigned-line-as-not-in-stock) now traces one line from routing and reservation through stock import and store rejection. It separates last-count report fields from assignment-time evidence and gives read-only checks for repeat rejections. The public report definition was source-checked; deployment, tenant report variants, and authenticated workflows were not verified. Prior platform coverage and backlog are unchanged.
+
+## Received Stock Evidence: December 5, 2026
+
+The [inventory comparison guide](../order-flow/inventory-comparison.md#trace-a-stock-increase-the-store-cannot-confirm) now distinguishes the inventory movement, saved receipt, initiating action, and physical handoff. It aligns location and quantity states before tracing signed movements and their source. Prior platform coverage is unchanged.
+
+Source-reviewed against OMS v3.3.13 and the receiving component v3.3.15. Maarg v6.3.38 declares both in its default OMS suite alongside Shopify connector v4.3.28; the NetSuite connector v3.3.17 is declared outside that suite. Distribution membership is not installed-version or enabled-route evidence. No authenticated demo, screenshot, receipt action, or inventory change was performed. Keep approved synthetic receipt-source and physical handoff fixtures, active publisher outcomes, and earlier count/receiving work in the backlog.

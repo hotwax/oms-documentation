@@ -155,6 +155,21 @@ Keep this workflow separate from a direct OMS absolute reset, an inbound signed 
 
 Reviewed November 19, 2026 against the tagged connector service implementation. Maarg v6.6.7 declares this optional connector outside its default OMS suite; declaration does not prove installation or an enabled route. This is source-only guidance: no authenticated comparison, feed delivery or destination outcome was exercised, and no screenshot is offered as runtime proof.
 
+### Trace A Stock Increase The Store Cannot Confirm
+
+Use this check when the store cannot account for a stock increase and OMS history shows **Incoming Shipment Received**. The event shows that OMS recorded a movement. It does not identify how receiving was initiated or prove that the boxes arrived.
+
+**Before you start:** Get read access to the product's OMS inventory history, the potentially related receiving record, and the mapped destination inventory. Record the exact variant or SKU, receiving facility, units, and time zone. Keep the physical count and its time separate from system snapshots.
+
+1. **Compare the same location and measure.** In Shopify POS, confirm the device location and open the product's details. In Shopify Admin, open **Products → Inventory**, select that location and exact variant, and compare **Available** with **Available**. Compare **On hand** separately with OMS quantity on hand (QOH) and the ERP equivalent. Shopify On hand includes Available, Committed, and Unavailable; it excludes Incoming. Do not assume OMS available to promise (ATP) and Shopify Available use the same configuration.
+2. **Reconcile the signed movements.** In OMS, open the product inventory view, filter by facility, and inspect inventory history around the first increase. Record the event, time, QOH and ATP changes, and before/after totals. Separate the stock effects of sales from reservations. For example, 40 on hand, then a receipt of 20, then two one-unit sales explains a later balance of 58. If two reports both rose by 18, that shared increase corroborates the time window, not who posted the receipt or whether the delivery arrived.
+3. **Find the source document and saved receipt.** Follow the receipt, order line, or shipment line reference where available. A repeated inventory item ID is not a shipment ID. If history does not show a link, give the receiving or integration owner the facility, product, quantity, and exact time window so they can identify the matching saved receipt and its source. Compare accepted and rejected quantities separately. For a transfer, use [Receiving History](../launchpad/receiving/README.md#open-the-correct-order-and-history).
+4. **Check actor and physical evidence separately.** Record the receipt's receiver, receipt time, and inventory posting time where available. A user name may be the integration's login; a blank receiver does not prove automation. Compare the saved receipt with the original app or integration event before classifying it as manual or automated. Separately check the packing slip or tracking, signed handoff if available, and what the store counted. Carrier delivery alone does not prove the exact SKU and accepted quantity.
+
+**Source scope:** In the reviewed OMS and receiving component versions, more than one receiving path can use the same event label. A receiving service can link the stock movement to a saved receipt when it has an order, shipment, or return reference; the movement and the receipt can have different timestamps. Labels and visible references vary by installed version and configuration.
+
+If the recorded receipt and physical count still disagree, escalate the matching references and the missing evidence. Do not receive the shipment again, reverse it, or post an adjustment merely to make the numbers agree.
+
 ### When A Store Rejects An Assigned Line As Not In Stock
 
 A rejection records what the store reported when it tried to fulfill a line. It does not tell you how much stock the source system reported or what the routing rule saw when OMS assigned the line. Start with one order line, one store, and one product. Match the order ID and item sequence, facility, internal product ID, and any barcode or external inventory identifier before comparing quantities.
