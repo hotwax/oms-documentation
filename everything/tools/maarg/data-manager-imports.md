@@ -25,6 +25,19 @@ Behavior is verified against the 4.4.0 source. The import filter screenshot was 
 Uploaded files, error files, parameters, and logs may contain customer data, identifiers, internal paths, or service details. Download only when needed, retain them in approved storage, and redact them before sharing. Do not use production content in screenshots or documentation.
 {% endhint %}
 
+## Route Ownership & SFTP Archive Behavior
+
+Not every inventory integration writes an MDM import log—some routes ingest directly via [System Messages](system-messages.md) or transform via Napita first. Also, in the standard Maarg SFTP poller (`maarg-util 4.3.6` / `framework 4.1.4`), files are moved to the archive folder as soon as the incoming `SystemMessage` is saved; consumption runs asynchronously, so an archived file does not guarantee the consumer succeeded.
+
+### Inventory Import Service Contracts (`Poorti 3.6.0`)
+
+Check **Import Service Name** on the MDM config (or the System Message consumer) when diagnosing skipped or unapplied inventory rows:
+
+| Service | Key Inputs & Precedence | Skip / Non-Error Quirks |
+| --- | --- | --- |
+| `co.hotwax.poorti.FulfillmentServices.reset#ProductFacilityInventory` | `externalInventoryLevel`, `inventoryResetEnumId`, `resetDataResourceId`; `productId` (precedence) or `productIdentType` + `productIdentValue`; `facilityId` (precedence) or `externalFacilityId` (`Facility.externalId`; virtual facilities rejected) | Resetting to `0` with an unmatched external product skips before facility lookup. Zero QOH & ATP diffs write `ExternalInventoryReset` with no `InventoryItemDetail` change. |
+| `co.hotwax.poorti.FulfillmentServices.adjust#InventoryDeltaByIdentification` | `availableDelta`; `productId` (precedence) or `idType` + `idValue`; `facilityId` or `externalFacilityId` | `availableDelta = 0` returns `applied=false` before product/facility checks (so zero rows cannot validate mappings). Negative-inventory protection can cap or skip reductions (`applied`, `skipReason`, `physicalInventoryId`). |
+
 ## Find An Import
 
 1. Open `MDM > Imports > Find Import`.
@@ -175,7 +188,7 @@ Automatic retention also applies. In this baseline the runner selects older term
 
 | Symptom | Next check |
 | --- | --- |
-| Known import is missing | Clear restrictive date/status/store/instance filters, verify the environment, and ask whether retention or approved cleanup removed it |
+| Known import is missing | First confirm that the active route creates an MDM import here. Then check environment, filters, retention, and approved cleanup; use the route's own history if it bypasses this configuration |
 | Pending despite available-looking capacity | Confirm the runner node and initialization, configuration mode, and earlier queued/running work for that configuration |
 | Finished with failed records | Inspect error content and the full log, reconcile partial updates, and prepare only the approved recovery scope |
 | Failed with zero displayed records | Do not assume nothing changed. Counts may not have been finalized; verify logs and business records |
