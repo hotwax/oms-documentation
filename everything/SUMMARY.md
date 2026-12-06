@@ -35,6 +35,7 @@
     * [Mismatch Time Zone](tools/launchpad/job-manager/timezone-mismatch.md)
   * [Cycle Count HTTPS File Intake](tools/launchpad/cycle-count/https-import.md)
   * [Cycle Count Export Troubleshooting](tools/launchpad/cycle-count/export-troubleshooting.md)
+  * [Cycle Count Results And Adjustments](tools/launchpad/cycle-count/results-and-adjustments.md)
   * [Cycle Count Import And Recount Troubleshooting](tools/launchpad/cycle-count/import-troubleshooting.md)
   * [Cycle Count Submission And Progress Troubleshooting](tools/launchpad/cycle-count/submission-troubleshooting.md)
 * [Maarg](tools/maarg/README.md)
