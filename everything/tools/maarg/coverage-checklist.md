@@ -6,11 +6,21 @@ description: >-
 
 # Maarg Documentation Coverage
 
-This checklist tracks the **Maarg v6.4.0** documentation expansion. It records publication status checked on **October 8, 2026**, against `everything-bagel-pub` at commit `3e58d74cfc3cf894a6214515f3a090eda6d34405`.
+This checklist tracks the **Maarg v6.4.0** documentation expansion. It records publication status checked on **October 12, 2026**, against `everything-bagel-pub` at commit `009787b80d2e0af36d6e11890fe963139a77ee06`.
 
 **Merged** means a guide is present in that checked publication-branch snapshot. All 26 platform/support workflow families below now have merged dedicated guides, including the former proposals in PRs #1902–#1905. Merged status establishes guide presence only; it does not establish product deployment or runtime acceptance.
 
 The goal is a usable backend manual for support engineers, developers, and administrators. A guide should explain how to find the right screen, interpret the result, recognize a failure, and decide what is safe to do next.
+
+## Fulfillment Queue Backfill: October 11, 2026
+
+The proposed [Fulfillment Queue Troubleshooting guide](../launchpad/fulfillment/README.md) replaces the former blanket indexed-record deletion recipe with a read-only, modern OMS investigation. It distinguishes the indexed Open queue from shipment-backed In Progress and Completed lists, explains their status, facility, date, grouping, and result limits, and covers cancelled or reassigned work, failed reads, partial lookup details, carrier-error evidence, bounded recovery, and outcome verification. The linked [Order Fulfillment overview](../order-flow/order-fulfillment.md) now separates picking, packing, shipping, and downstream delivery. Navigation points to the diagnostic guide once rather than duplicating the same page.
+
+This addition is source-verified against Fulfillment App v4.2.2, OMS component v3.3.3, and Poorti v3.3.3. The latest distribution by publication time remains v6.3.9, published October 8 at 13:34:59 UTC; its active manifest includes the reviewed backend components and Shopify connector v4.3.8. XML-commented components were excluded. The semver-higher v6.4.2 was published earlier, and standalone Poorti v3.4.1 is not the included v3.3.3 baseline. Fulfillment App v4.2.2 is a separate standalone release, not a frontend pin or installation claim.
+
+The cloud demo reached sign-in, so no authenticated queue, installed pairing, carrier result, or recovery outcome was verified. Related workflow pages and seven existing screenshots were reviewed; no new or borrowed screenshots are introduced. Customer reports informed investigation priorities but are not published as reproduced defects. This business-workflow addition does not change the 26-family platform count or the independent open product-import, transfer-sync, and Cycle Count import batches.
+
+Remaining priorities: verify a synthetic cancelled/reassigned queue and partial shipment read on an approved installed pairing; backfill fresh-read checks for Receiving App v4.2.2 history after an uncertain receipt, because reopening its dialog can show previously loaded data and a failed history fetch can appear empty; confirm receiving-history product-name changes against release and installation evidence; retain the existing export/import runtime and consumer-screenshot backlog.
 
 ## How Coverage Is Counted
 
@@ -69,13 +79,13 @@ These articles do not replace current OMS operating instructions. Use [Service J
 
 ## Customer-Support Backfill: October 10, 2026
 
-The proposed [Shopify Transfer Sync investigation guide](../shopify/transfer-sync-troubleshooting.md) connects native transfer monitoring with receiving reconciliation and channel/physical-location inventory events. It covers ownership and start-date eligibility, staging versus record-level delivery, missing or ambiguous mappings, list/history limits, and approval-bound recovery. The receiving guide and Shopify navigation link to it. Duplicate product mappings can block native creation for a whole order; the guide does not prescribe keeping an arbitrary listing or toggling sync as a repair.
+The merged [Shopify Transfer Sync investigation guide](../shopify/transfer-sync-troubleshooting.md) connects native transfer monitoring with receiving reconciliation and channel/physical-location inventory events. It covers ownership and start-date eligibility, staging versus record-level delivery, missing or ambiguous mappings, list/history limits, and approval-bound recovery. The receiving guide and Shopify navigation link to it. Duplicate product mappings can block native creation for a whole order; the guide does not prescribe keeping an arbitrary listing or toggling sync as a repair.
 
 Source verification uses Company App v2.7.0 and Shopify connector v4.3.8 separately. The latest distribution by publication time remains Maarg v6.3.9, published October 8 at 13:34:59 UTC, with active Poorti v3.3.3 and connector v4.3.8 pins. Commented components were ignored. The higher-numbered v6.4.2 was published October 7 with Poorti v3.4.1 and connector v4.4.2. Company v2.7.0, published October 9, is a standalone frontend release; the distribution manifest does not establish its installation.
 
 The guide distinguishes physical native-owner suppression from aggregate-channel routing, and ATP-to-Shopify-Available event delivery from physical quantity-on-hand and derived-kit reset exceptions. It uses the current Company flow and links to the existing inventory monitor rather than introducing legacy Job Manager screenshots. The four images across that complete inventory workflow and the linked System Messages filter image were inspected in full. No new image or runtime proof is claimed. The read-only demo remained at sign-in; installed versions, permissions, delivery outcomes, and any recovery remain unverified.
 
-This addition leaves the platform-family count unchanged and does not duplicate the Cycle Count import/recount work in draft PR #1912 or its platform-status refresh. Remaining priorities are an approved synthetic runtime verification of transfer and count workflows; source-qualified Draft/prelaunch product-sync eligibility beyond the mapping picker; safe count/receiving correction outcomes; and read-only diagnosis of reported fulfillment-queue symptoms. Reports remain investigation leads, not reproduced defects. Receiving-history display changes need release and installation evidence before being described as available.
+This addition leaves the platform-family count unchanged. Transfer-sync PR #1913 and Cycle Count import/recount PR #1912 are merged in the October 12 snapshot. Remaining priorities are approved synthetic runtime verification of transfer and count workflows, safe correction outcomes, and the receiving-history work below. The fulfillment-queue guide remains in draft PR #1918. Reports remain investigation leads, not reproduced defects.
 
 ## Shopify Hold-State Backfill: October 18, 2026
 
@@ -121,7 +131,7 @@ The latest distribution by publication remains Maarg v6.3.9, with active connect
 
 The complete related product-operation and console pages were read, and their nine referenced images plus the System Messages filter image were visually reviewed. Loading-only and older console illustrations are not reused as current-flow screenshots. This target-branch guide contains no screenshot, credential-entry recipe, private connection example, or customer-specific data. The consumer-branch illustration cleanup remains separate.
 
-This batch leaves the platform status/count refresh in draft PR #1912 and the native-transfer workflow in draft PR #1913 unchanged. Next priorities: approved runtime checks for Draft and archived/custom-filter cases, targeted partial or unknown outcomes, products with more than 250 variants, and identifier conflicts; safe count/receiving corrections; and source-backed fulfillment-queue diagnosis. Reports remain leads rather than reproduced defects.
+Product-import PR #1915 is merged in the October 12 snapshot, alongside PRs #1912 and #1913. Next priorities: approved runtime checks for Draft and archived/custom-filter cases, targeted partial or unknown outcomes, products with more than 250 variants, identifier conflicts, and safe count/receiving corrections. Fulfillment-queue diagnosis is covered by the separate draft PR #1918. Reports remain leads rather than reproduced defects.
 
 ## Verification Standard For Future Updates
 
@@ -139,7 +149,7 @@ Priority after this update: confirm an authorized synthetic export fixture and i
 
 ## Customer-Support Backfill: October 8, 2026
 
-The proposed [Cycle Count Import And Recount Troubleshooting guide](../launchpad/cycle-count/import-troubleshooting.md) fills the gap between a usable export and a store-ready recount. It covers template/mapping preparation, local parsing versus server acceptance, recent-history limits, asynchronous processing, error/file inspection, duplicate-prone name reuse, facility/date/product verification, and approval-bound correction. It uses the incoming `ImportInventoryCounts` path rather than assuming generic Data Manager log actions apply. Navigation and the merged export guide link to it. No customer incident, private source, or live data is reproduced.
+The merged [Cycle Count Import And Recount Troubleshooting guide](../launchpad/cycle-count/import-troubleshooting.md) fills the gap between a usable export and a store-ready recount. It covers template/mapping preparation, local parsing versus server acceptance, recent-history limits, asynchronous processing, error/file inspection, duplicate-prone name reuse, facility/date/product verification, and approval-bound correction. It uses the incoming `ImportInventoryCounts` path rather than assuming generic Data Manager log actions apply. Navigation and the merged export guide link to it. No customer incident, private source, or live data is reproduced.
 
 The new guide is source-verified against Cycle Count App v5.2.1 and Poorti v3.3.3. A read-only demo check reached sign-in, so installed versions, a successful upload, invalid-input outcome, uncertain submission, safe correction, and store readiness remain unverified. No new screenshots are included. The linked System Messages filter image was inspected in full and remains consistent with its existing limited filter-only caption.
 
@@ -147,45 +157,23 @@ Release scope was refreshed separately: Maarg v6.3.9, published October 8 at 13:
 
 Remaining priorities: approved synthetic export/import verification; source-qualified Draft/prelaunch product eligibility; exact-release native-transfer switch coverage; safe count/receiving correction procedures; and read-only diagnosis of reported fulfillment-queue symptoms. Customer reports are investigation leads, not reproduced defects. Receiving-history product-name changes require release and installation evidence before being described as available.
 
+## Receiving History Backfill: October 12, 2026
 
-## Inventory Comparison Backfill: November 18, 2026
+The proposed update to [Investigate Receiving Discrepancies](../launchpad/receiving/README.md) adds order-wide and line-specific history navigation, released history fields, safe freshness checks after an uncertain submission, grouped/paginated-history limits, an outcome decision table, and correction boundaries. The existing navigation and guide path remain intact. It also qualifies the later box filters, `Scan all` label, and receipt-review safeguard so they are not presented as v4.2.2 controls.
 
-The existing [inventory comparison guide](../order-flow/inventory-comparison.md#reconcile-a-comparison-workbook-before-calling-it-an-oversell) now covers comparison-workbook identity joins, duplicate and missing keys, quantity definitions including future supply, non-simultaneous extraction windows, transaction reconciliation and the distinction between risk flags and verified order outcomes. A synthetic example illustrates timing without reproducing customer data. Earlier publisher, hold-state, failure-report and source-version guidance is retained. This documentation-only procedure does not change the 26-family platform count.
+Source verification uses Receiving App v4.2.2 and Poorti v3.3.3. The released dialog reads cached history; reopening it alone does not refresh. Re-entering transfer detail starts new reads, but an empty result can also follow a failed history read. The guide therefore requires preserved entries and authoritative receipt/line reconciliation before an approved retry. It does not prescribe a negative receipt, zero-and-complete, cancellation, or general inventory adjustment as a reversal.
 
-Distribution discovery enumerated 366 published non-prerelease releases through an empty fifth page. The latest by publication time is Maarg v6.6.6 (November 17, 2026, 13:08:30 UTC). Its active manifest, excluding XML comments, declares 36 components and 10 oms-suite members: Shopify connector v4.6.5 and OMS/Poorti v3.6.3 are included in that suite; NetSuite connector v3.6.5 is optional. Distribution inclusion is not standalone frontend release or installation evidence, and these pins do not replace the guide's separately reviewed implementation baselines.
+All 316 published distribution records were reviewed by publication time. Maarg v6.3.9 remains latest, published October 8 at 13:34:59 UTC; production uses the active `oms-suite` group with Poorti v3.3.3, OMS v3.3.3, and connector v4.3.8. XML comments were excluded. Receiving v4.2.2 remains the latest of 72 standalone app releases reviewed, with no frontend pin in that distribution manifest. Release source, distribution inclusion, and installed runtime are separate checks.
 
-The new worksheet section is evidence-handling guidance, not a live workbook or oversell reproduction. The cloud demo reached sign-in only; no installed versions, authenticated records, operational actions or new screenshots were obtained. Remaining work: approved synthetic snapshot fixtures and correlated order/receipt/publisher timelines; authenticated publisher and hold outcomes; count/receiving illustrations; intake, transfer closure, catalog-readiness and NetSuite package/payment follow-through in their existing drafts. The wider component-by-component release review remains ongoing.
+The complete related Receiving pages, receipt-to-Shopify investigation, product-sync guide, entity-inspection guide, System Messages guide, and linked inventory-event workflow were reviewed. Receiving pages contain no screenshots. The five images in the linked System Messages and Company inventory workflow were inspected as actual pixels; they remain consistent with their existing limited captions. No image was added or reused to imply a live receipt result. The demo remains at sign-in, so runtime permissions, history reads, uncertain outcomes, corrections, and downstream results remain unverified.
 
+Support correspondence and conversations supplied leads about uncertain receiving outcomes, receipt reconciliation, and history labels. Resolved correspondence was treated as resolved; reports do not establish a reproduced defect. Later history/cache/pagination source changes and requested product-name display changes need release and installation evidence before becoming default operating instructions. This batch does not overlap the open fulfillment draft #1918, deployment PR #1920, or the consumer Products update #1921.
 
-## NetSuite Comparison Evidence Backfill: November 19, 2026
+Prioritized remaining work:
 
-The [inventory comparison guide](../order-flow/inventory-comparison.md#distinguish-netsuite-variance-records-from-applied-stock-changes) now distinguishes the NetSuite connector's recorded comparison variance from an applied inventory correction. It covers exact service/direction, QOH versus ATP input, mapping rejection, zero-difference omission, latest-resource feed selection, cursor evidence and destination readback. Generic intake, Cycle Count export and Shopify publisher procedures remain separate. Previous coverage and all 26 platform families are retained.
+1. Approved synthetic receiving verification: successful and failed history reads, a lost submission response, repeated-product lines, completed orders, supplemental-history limits, and confirmed correction results across connected systems.
+2. Safe count/import correction outcomes and store readiness after an unknown or partial submission, using the merged Cycle Count guides.
+3. Review the existing fulfillment-queue draft #1918 and its runtime gap; customer-reported queue symptoms remain leads.
+4. Consumer-guide version qualifications and screenshot recapture remain separate from this publication branch. The [Products update #1921](https://github.com/hotwax/oms-documentation/pull/1921) removes the stale workbench illustration; [product details](https://github.com/hotwax/oms-documentation/blob/df78e2e3e6479986e47c333f88b50f1d6cf47b75/documents/retail-operations/.gitbook/assets/product-details.png) and [Products settings](https://github.com/hotwax/oms-documentation/blob/df78e2e3e6479986e47c333f88b50f1d6cf47b75/documents/retail-operations/.gitbook/assets/products-settings.png) still require installed-build screenshot review. Do not replace them with unverified images or claim runtime acceptance of merged product-source changes.
 
-Source scope is NetSuite connector v3.6.5, specifically its comparison and inventory-adjustment-feed services. Latest-published Maarg v6.6.7 (November 18, 2026, 14:29:38 UTC) declares this connector as optional, outside its 10-member OMS suite; XML-commented entries were excluded. OMS and Poorti v3.6.3 and Shopify connector v4.6.5 remain suite members. This does not upgrade the guide's other implementation baselines, imply frontend inclusion or prove deployment.
-
-No authenticated runtime check, business write, replay, export-marker change or screenshot was performed for this subsection. Remaining priorities: approved installed-route and synthetic zero/invalid/partial-resource fixtures, downstream acceptance evidence, unresolved source-to-publication timelines, and the existing intake, count/receiving, closure and catalog drafts. Reports remain investigation leads, not reproduced root causes.
-
-
-## Negative Physical On-Hand Reset Backfill: November 24, 2026
-
-The existing [inventory comparison guide](../order-flow/inventory-comparison.md#read-a-negative-physical-on-hand-reset-in-two-stages) now distinguishes skip/deferral, accepted on-hand set, separate signed adjustment, and confirmed destination readback for negative physical QOH. Earlier hold, variance, publisher and failure-report diagnosis and all 26 platform families remain unchanged. This is not an operational reset or replay procedure.
-
-Source-reviewed Shopify connector 4.6.7 compared with 4.6.6. The latest of 383 published distributions by publication time, Maarg v6.6.9 (November 23, 2026, 09:20:56 UTC), includes connector 4.6.7, OMS 3.6.4 and Poorti 3.6.3 in its default suite and declares NetSuite 3.6.6 outside it. XML comments were excluded. Standalone frontend releases, installed versions and enabled routes remain separate.
-
-Retain approved synthetic intermediate-zero, per-entry rejection, unknown response and later-movement cases, installed route verification and existing coverage backlog. No authenticated reset, destination outcome or new screenshot was obtained.
-
-## Stock Rejection Evidence: November 27, 2026
-
-The [inventory comparison guide](../order-flow/inventory-comparison.md#when-a-store-rejects-an-assigned-line-as-not-in-stock) now traces one line from routing and reservation through stock import and store rejection. It separates last-count report fields from assignment-time evidence and gives read-only checks for repeat rejections. The public report definition was source-checked; deployment, tenant report variants, and authenticated workflows were not verified. Prior platform coverage and backlog are unchanged.
-
-## Received Stock Evidence: December 5, 2026
-
-The [inventory comparison guide](../order-flow/inventory-comparison.md#trace-a-stock-increase-the-store-cannot-confirm) now distinguishes the inventory movement, saved receipt, initiating action, and physical handoff. It aligns location and quantity states before tracing signed movements and their source. Prior platform coverage is unchanged.
-
-Source-reviewed against OMS v3.3.13 and the receiving component v3.3.15. Maarg v6.3.38 declares both in its default OMS suite alongside Shopify connector v4.3.28; the NetSuite connector v3.3.17 is declared outside that suite. Distribution membership is not installed-version or enabled-route evidence. No authenticated demo, screenshot, receipt action, or inventory change was performed. Keep approved synthetic receipt-source and physical handoff fixtures, active publisher outcomes, and earlier count/receiving work in the backlog.
-
-## QC Stock And Availability Evidence: December 6, 2026
-
-The [inventory comparison guide](../order-flow/inventory-comparison.md#when-qc-stock-appears-sellable) now separates ERP inventory statuses and commitments from location availability, OMS on-hand and ATP, and Shopify inventory states. It traces what the completed import actually used and shows why treating availability as on-hand can change both OMS balances.
-
-Reviewed the two reset modes in the v3.3.15 implementation declared in the Maarg v6.3.38 default OMS suite. No installed version, customer configuration, authenticated demo run, or stock correction is claimed. Retain isolated fixtures for a non-sellable status, overlapping reservations, and downstream publication. Prior coverage remains unchanged.
+This business-guide update leaves all 26 merged platform families unchanged.
