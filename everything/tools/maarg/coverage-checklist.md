@@ -183,3 +183,9 @@ The [inventory comparison guide](../order-flow/inventory-comparison.md#when-a-st
 The [inventory comparison guide](../order-flow/inventory-comparison.md#trace-a-stock-increase-the-store-cannot-confirm) now distinguishes the inventory movement, saved receipt, initiating action, and physical handoff. It aligns location and quantity states before tracing signed movements and their source. Prior platform coverage is unchanged.
 
 Source-reviewed against OMS v3.3.13 and the receiving component v3.3.15. Maarg v6.3.38 declares both in its default OMS suite alongside Shopify connector v4.3.28; the NetSuite connector v3.3.17 is declared outside that suite. Distribution membership is not installed-version or enabled-route evidence. No authenticated demo, screenshot, receipt action, or inventory change was performed. Keep approved synthetic receipt-source and physical handoff fixtures, active publisher outcomes, and earlier count/receiving work in the backlog.
+
+## QC Stock And Availability Evidence: December 6, 2026
+
+The [inventory comparison guide](../order-flow/inventory-comparison.md#when-qc-stock-appears-sellable) now separates ERP inventory statuses and commitments from location availability, OMS on-hand and ATP, and Shopify inventory states. It traces what the completed import actually used and shows why treating availability as on-hand can change both OMS balances.
+
+Reviewed the two reset modes in the v3.3.15 implementation declared in the Maarg v6.3.38 default OMS suite. No installed version, customer configuration, authenticated demo run, or stock correction is claimed. Retain isolated fixtures for a non-sellable status, overlapping reservations, and downstream publication. Prior coverage remains unchanged.
