@@ -18,6 +18,8 @@ The pinned consumer-manual sources were refreshed on October 4, 2026 at document
 This is a read-only diagnosis guide. Do not fulfill, invoice, adjust inventory, change payment status, or delete and re-import an order merely to make status labels agree. A missing response can also mean that a transaction succeeded but its acknowledgement has not arrived.
 {% endhint %}
 
+For a sales order missing from NetSuite or rejected because of a sales-channel, department, or location reference, start with [Diagnose NetSuite Order Push And Mappings](../Netsuite/order-push-troubleshooting.md). It separates order selection, Data Manager processing, actual mapping, and destination acknowledgement.
+
 ## Understand The Status Boundaries
 
 | Evidence | What It Establishes | What Still Needs Checking |
@@ -100,6 +102,30 @@ Use the tools installed in the environment:
 In the documented NetSuite sales-order flow, `HC_SC_CreateItemFulfillment` and `HC_SC_CreateSalesOrderInvoice` perform separate steps. The invoice script loads a saved search, transforms selected sales orders, and records per-order errors. A completed script run does not establish that every candidate received an invoice. The documented baseline selects Pending Billing sales orders with customer deposits; verify the deployed search and other criteria. See the [Invoicing guide](https://github.com/hotwax/oms-documentation/blob/a5d99d80b37042c98f8418cc70fc2eeca2a47397/documents/learn-netsuite/integration-flows/sales-order/invoicing.md).
 
 On the Cash Sale path, task submission or an archived input file is not enough to prove a successful import. Check the terminal import result and actual Cash Sale record. Likewise, a consumed upstream fulfillment feed is not proof that every Shopify fulfillment was accepted. Verify the downstream fulfillment ID and the relevant line quantities.
+
+### NetSuite Package Polling (`poll#NetSuiteItemFulfillmentPackages` / `IMP_NS_IF_PACKAGE`)
+
+- `poll#NetSuiteItemFulfillmentPackages` reads up to 200 eligible fulfillment ledger rows with `0` stored boxes and queues them under `IMP_NS_IF_PACKAGE` (skips if an `IMP_NS_IF_PACKAGE` import is already pending/queued/running). `poll#NetSuiteItemFulfillmentLines` selects ledger rows with ≥ 1 stored box (`IMP_NS_IF_SHIPMENT`).
+- After `readLimit` (default `5`) package queries return zero boxes for a ledger row, the job records a no-box error and excludes the row from automatic polling (a box with a blank tracking number is still accepted).
+- Stored boxes attach in sequence order to the route segment on the **first** OMS shipment created by that import.
+
+### Fulfillment Line Identity vs. Display Sequence (`NetSuite connector 3.6.6 / 3.3.17`)
+
+- `poll#NetSuiteItemFulfillmentLines` (`IMP_NS_IF_LEDGER` → `IMP_NS_IF_SHIPMENT`) matches the fulfillment line's `nextline` to NetSuite's internal `transactionline.id` in connector `3.6.6` and `3.3.17` (whereas `3.6.5` matched `linesequencenumber`, which can differ).
+- The importer reports **Lines do not match the list** if the `IMP_NS_IF_SHIPMENT` line count differs from the ledger count (note: line fetch omits the harvest list's location filter), or fails if `custcol_hc_order_line_id` is missing/ineligible.
+
+### Later Shopify Payments & Exchange Deposits (`NetSuite connector 3.6.2 / 3.6.6`)
+
+- **Later captures:** Shopify connector `4.6.3+` imports new transactions not yet in `ShopifyTransactionHistory` (`manualRefNum` links to the Shopify transaction ID). NetSuite's `NetSuiteDepositDueView` requires a settled payment, effective `NETSUITE_ORDER_ID`, `PaymentMethod.externalId`, and matching `ShopifyTransactionHistory`, excluding rows already claimed in `NetSuiteCustomerDepositDetail` (`orderPaymentPreferenceId` + `systemMessageRemoteId`).
+- **Additional exchange payments (`3.6.6`):** Uses `NetSuiteExchangeDepositDueView` and `OrderExchangePaymentDepositView`. An `EXCHANGE_PAYMENT` preference traces `sourceOrderPaymentPreferenceId` to the original capture's transaction reference/processed date and also requires the `EXCHANGE_CREDIT` Invoice's Credit Memo external ID. Note that due-view exclusion checks `orderPaymentPreferenceId` without filtering by destination account.
+- **Rollout cutoffs:** Check the configured date field (order date vs. return creation vs. completion time) and timezone in [Service Jobs](../maarg/service-jobs.md) before treating a POS exchange across a launch date as missing.
+
+### Customer Refund Audit Pairs (`create#NetSuiteCustomerRefundFromCreditMemo`, `3.6.4+`)
+
+In [System Messages](../maarg/system-messages.md), filter `NetSuiteCustomerRefund` (`CreateFromCreditMemo`, `messageId` = OMS refund payment ID):
+
+- **Pair:** Outgoing row (`remoteMessageId` = Credit Memo ID) → incoming child row via `parentMessageId` (`remoteMessageId` = NetSuite Customer Refund ID).
+- **Statuses:** In connector `3.6.4+`, HTTP 2xx records `SmsgConfirmed` on outgoing and `SmsgConsumed` on incoming; non-2xx records `SmsgError` on both (older builds could leave incoming rows as `SmsgReceived`). Because audit rows write in separate transactions, an error pair can persist even if the calling transaction rolled back.
 
 ## 6. Agree On A Bounded Recovery
 
