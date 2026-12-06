@@ -26,6 +26,7 @@
   * [Understand deployment parameters](tools/jenkins/parameters.md)
   * [Inspect builds and troubleshoot failures](tools/jenkins/builds.md)
 * [Launchpad](tools/launchpad/README.md)
+  * [Manage Rejection Reasons And Variance Sync](tools/launchpad/rejection-and-variance-reasons.md)
   * [Receiving Discrepancies](tools/launchpad/receiving/README.md)
   * [Fulfillment Queue Troubleshooting](tools/launchpad/fulfillment/README.md)
   * [Diagnose BOPIS Notifications](tools/launchpad/bopis-notifications.md)
