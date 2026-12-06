@@ -38,13 +38,21 @@ An exported count-results report is not the bulk-upload template. First [verify 
 | `Count Type` | The reviewed importer accepts `DIRECTED_COUNT` or `HARD_COUNT`. The app defaults an empty value to `DIRECTED_COUNT`. Confirm which workflow is intended; do not change the type merely to bypass a validation error. |
 | `Facility ID` | Use the approved internal facility ID. For a store-specific recount, provide an explicit facility for every row. When neither facility identifier supplies a resolved facility, the reviewed importer omits the facility restriction when looking for a same-named Created count, so it can reuse one at another facility. |
 | `External Facility ID` | An alternative identifier resolved against the facility's external ID. When an internal Facility ID is supplied, it takes precedence. Ask support to resolve ambiguous or conflicting mappings before submission. |
-| `Start date` and `Due date` | Use `MM-dd-yyyy HH:mm:ss`, for example `10-15-2026 08:00:00`. The importer uses the facility's configured time zone when available; without it, dates use the server default time zone. Confirm the zone, check that the due date does not precede the start date, and verify the resulting dates. The reviewed validation checks date format, not that ordering; the browser's time zone does not determine it. |
+| `Start date` and `Due date` | Use `MM-dd-yyyy HH:mm:ss`, for example `10-15-2026 08:00:00` (Poorti v3.6.0+ also accepts `MM/dd/yyyy` spreadsheet forms with time, with or without seconds). The importer uses the facility's configured time zone when available; without it, dates use the server default time zone. Confirm the zone, check that the due date does not precede the start date, and verify the resulting dates. |
 
 `Product SKU` also offers `Skip`. Do not use it for a directed SKU recount just to clear the required-mapping check. The backend can create a count/session without requested product rows when no product identifier is supplied; that is not proof that the intended product list was accepted. A hard count needs its own approved scope.
 
 **Names and duplicate rows matter.** In the reviewed importer, a row can reuse a count with the same name and facility while that count is in Created status, then append items to its associated session. Product additions are not deduplicated. A repeated file or repeated row can therefore add duplicate requested products. If the earlier count has moved beyond Created, the same name is not a guarantee that a later upload will update it. Changing a filename is not a duplicate-prevention strategy.
 
 The importer also does not use a repeated row to revise an existing count's dates or type. Use the supported correction agreed with the count owner instead of uploading altered metadata and assuming it replaced the original.
+
+## Control Product Display Order
+
+To present items in a specific sequence (such as category then product name), sort the CSV rows in that exact order before uploading:
+
+- **Upload preserves row order:** Bulk Upload and Poorti insert items sequentially (`importItemSeqId`). Re-uploading a sorted CSV to an existing `Created` count appends rows instead of reordering existing items and introduces duplicates.
+- **Store `Sort by` control (Cycle Count App v4.10.0+):** Inside a counting session, `Sort by` defaults to `Assigned order` (numeric `importItemSeqId`), alongside `Alphabetical` (sorts by primary display identifier) and `Last updated`. This choice is persisted per device/browser (`userProfileStore`), so a store associate who previously picked `Alphabetical` or `Last updated` will keep seeing that sort until switching back to `Assigned order`.
+- **Duplicate rows merge client-side:** If a session contains duplicate rows for the same product, the app merges them using the earliest `importItemSeqId`.
 
 ## Submit Once And Record The Request
 
@@ -84,7 +92,7 @@ The `Import Error` dialog displays one returned error entry. It does not establi
 1. Open `Assigned` and find the intended count by name, facility, type, and relevant status filters. Record its count ID; do not rely on a reused name alone.
 2. Confirm every intended facility has the correct count and that no unassigned or unintended facility scope was introduced.
 3. Verify the start/due dates and facility time zone, especially before a scheduled recount. Reusing a Created count may retain its earlier metadata.
-4. Inspect the count/session's requested products against the approved input. Check representative SKUs and the complete expected product set, including duplicates and missing rows.
+4. Inspect the count/session's requested products against the approved input. Check representative SKUs and the complete expected product set, including duplicates and missing rows. See [Control Product Display Order](#control-product-display-order) if sequence matters.
 5. Confirm the intended store user can see the correct count at the expected time through their normal authorized access. Import processing alone does not establish store readiness.
 
 Do not close the investigation merely because a message is processed or a toast disappears. Completion means the approved count scope is present and available as intended. Counting, review, and inventory decisions remain separate work.
