@@ -4,7 +4,7 @@ description: Compare inventory across systems, verify reservations for mixed ord
 
 # Compare Inventory And Reservation Timing
 
-Use this guide when ERP, HotWax Commerce, and Shopify quantities differ, a positive stock count does not result in routing, or an order containing both in-stock and preorder items has not reached the ERP.
+Use this guide when ERP, OMS, and Shopify quantities differ, a positive stock count does not result in routing, or an order containing both in-stock and preorder items has not reached the ERP.
 
 Start with one product, one location or inventory channel, and a timestamped order-line example. A stock discrepancy, a routing decision, and an order-export delay can have different causes.
 
@@ -39,6 +39,15 @@ In the reviewed OMS implementation, online ATP can depend on contributing facili
 
 Keep unavailable data separate from zero. A blank quantity, loading failure, or missing search result is not a verified zero-stock balance.
 
+### Shopify Holds, Company Event Monitor, and Negative QOH Resets
+
+- **Shopify quantity states:** At a location, `On hand = Available + Committed + Unavailable` (`Incoming` is separate; a `-` in Available can mean inactive at that location). Shopify moved active draft-order and open transfer/shipment holds from `reserved` to `committed` (keeping `available` and `on_hand` unchanged).
+- **Company Inventory Sync monitor (`Company > Shopify > [connection] > Inventory sync`):**
+  - Open **Events waiting to batch** or **Batches waiting to send** under **Channel inventory events** or **Physical inventory events** (clear the preselected **Delivery state** filter to see all outcomes).
+  - **History limit:** Company initially loads only the newest 500 events, and filters operate on loaded rows.
+  - **Check now:** In the event dialog, **Current Shopify inventory > Check now** reads **Available**, **On hand**, **Incoming**, and **Committed** (not Reserved or Unavailable).
+- **Negative physical QOH resets (`reset#InventoryQoh`):** Shopify connector v4.6.6 capped outgoing `on_hand` sets at `0`. Connector **v4.6.7** sends two separate calls for negative QOH targets: first an absolute `on_hand` set to `0`, then a signed `available` delta adjustment (e.g. `-3`) only for targets retained after the first call succeeds. Both responses must succeed for Shopify On hand to reach negative QOH.
+
 ### Shared Sellable Availability Across Businesses
 
 When sibling businesses are expected to sell the same stock, distinguish recorded ownership, physical location, and sellable eligibility. Two channel views of one physical pool do not represent two receipts or twice the stock. Reconcile the underlying physical stock once, then compare each view separately; do not sum overlapping availability totals.
@@ -60,6 +69,11 @@ Do not copy stock balances, add receipts or adjustments, change ownership, or en
 For routing, also inspect the selected facility group, product/facility brokering eligibility, inventory safeguards, and whether the rule requires all grouped items to be available. Single-location requirements, partial-allocation settings, and shipment thresholds can prevent an allocation even when one line has stock. Use [Investigate order routing runs](../maarg/order-routing-runs.md) to correlate the actual rule and outcome.
 
 Do not conclude that every routing failure is an inventory shortage. Record the rule's explanation alongside the contemporaneous quantity and configuration evidence; escalate conflicting evidence.
+
+### NetSuite Inventory Comparison vs. Applied Stock Changes (`NetSuite connector v3.6.5`)
+
+- `co.hotwax.netsuite.InventoryServices.process#ExternalInventoryReset` records nonzero differences (`OMS - external`, using `QOH` or `ATP` per `resetBy`) in `NetsuiteInventoryReset` **without** posting an OMS stock adjustment itself. (Note: its find-or-create inventory lookup can create inventory items, and `0` differences write no variance row.)
+- `generate#InventoryAdjustmentFeed` exports those variance rows to NetSuite as **Adjust Qty By**, defaulting to the most recent variance row's `_importId` (`resetDateResourceId` / `HC Inventory Adj Id`) unless overridden, and checking `lastProcessedResourceId`. Ensure the comparison and export jobs use the same `resetBy` basis (`QOH` vs. `ATP`).
 
 ### Separate Future Supply From Shopify Presell Availability
 
@@ -142,6 +156,17 @@ These are separate paths and milestones; their order depends on the integration.
 Inspect each relevant job's scope, schedule, paused state, recent runs, and errors using [Inspect service jobs](../maarg/service-jobs.md). Follow batch, feed, or remote-operation references with [Investigate system messages](../maarg/system-messages.md). A producer's successful run can leave work waiting downstream, and a configured cadence is not an end-to-end completion time.
 
 If an expected record was never selected, investigate eligibility. If it was selected but remains queued, investigate processing and delivery. If the destination reports success but quantities still differ, compare the actual item, location, measure, and timestamp again. Verify the destination result before treating the discrepancy as resolved.
+
+### Read Publisher Outcomes & Message Retries (`Shopify connector v4.3.19+ / Company v2.10.1`)
+
+When a Shopify publisher job finishes in **Inventory sync > Jobs** ([Company inventory-sync monitor](https://github.com/hotwax/oms-documentation/blob/3c150b0c753d78547173d6b73117a5e87d7f60ca/documents/system-admin/administration/company/manage-shopify-inventory-sync.md)), note that Company v2.10.1 omits zero-valued figures in **Recent runs**:
+
+| Observation | Actual Cause |
+| --- | --- |
+| Physical drain: **Stopped because** = `unpublishable-remaining`, **Still pending** > 0 | A shop lacks a write-capable default Shopify remote and retained unassigned events while other shops continued (logged as warning, not error). |
+| Channel event shows **Waiting** with no batch | Company derives **Waiting** from nonzero delta + missing message without reading detail status (`DETAIL_PENDING`, `DETAIL_NOOP`, or terminal `DETAIL_ERROR`). Zero-sum grouped totals settle as no-op and fractional grouped totals as error without creating a message. |
+| Physical event shows a cancelled diagnostic batch | Physical zero-sum or fractional groups create a cancelled diagnostic message (counts toward **Messages created** without updating Shopify). |
+| Retrying failed messages after fixing a mapping | In connector **v4.3.23** event senders, retries reuse the **stored GraphQL query and variables** on the message rather than rebuilding from current mappings (physical sender requires the stored destination). Fix/rebuild affected messages rather than only updating today's mapping. |
 
 ## Escalate With A Small, Read-Only Evidence Pack
 
