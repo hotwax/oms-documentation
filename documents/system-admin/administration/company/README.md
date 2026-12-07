@@ -17,6 +17,7 @@ Use the **Company App** to set up and maintain an Order Management System (OMS) 
 | NetSuite | Configure the connection and maintain integration mappings |
 | Facilities | Create and manage facilities, facility groups, locations, staff, and parking queues |
 | Users | Create users and manage Security Groups and App Permissions |
+| Rejection Reasons | Choose which reasons staff see and how each reason affects inventory |
 | App Version | Choose hosted releases for each instance and environment, review release notes, and inspect version history |
 | Document Templates | Edit, preview, and choose the templates that print packing slips and pick lists (early alpha) |
 | Settings | Review account, instance, version, timezone, and data-fetch information |
@@ -42,5 +43,6 @@ Use these guides for regular administration:
 * [Edit document templates](manage-document-templates.md)
 * [Manage facilities](../facilities/manage-facility-details.md)
 * [Manage users](../users/manage-user.md)
+* [Manage rejection reasons](manage-rejection-reasons.md)
 * [Manage app versions](manage-app-versions.md)
 * [Review Company settings](settings.md)
