@@ -38,3 +38,11 @@ Use **Company > NetSuite > Sales Channel**, **Departments**, **Facility > Extern
 - **Order waiting on customer (`customerServiceName`):** Party-based lookup checks the effective bill-to role's party for `NETSUITE_CUSTOMER_ID` (wait state if absent). Note the lookup **does not filter out disabled parties** or search other duplicate parties with the same Shopify ID.
 - **Facility B2C fallback:** If configured, checks the selling facility's `DEFAULT_B2C_CUSTOMER` relationship (`Party.externalId`); errors immediately if missing.
 - **Order vs. party identity:** Customer resolution stores `NETSUITE_CUSTOMER_ID` as an `OrderIdentification` on the order (separate from `PartyIdentification`). Syncing or updating a customer later does **not** overwrite an existing `OrderIdentification` on older orders.
+
+## 5. Check For An Unmapped Item Before Looking For A Batch
+
+On the NetSuite connector v3.6.3 batch path, the order push checks every line of the selected order for an active `NETSUITE_PRODUCT_ID`. One unmapped line holds the whole order before batch creation, even if that line is canceled. The next scheduled run checks it again. A held order does not get a batch detail row; a missing row alone does not say why the order is absent.
+
+1. In **Company > NetSuite > Order sync monitoring**, verify the order's store and rule. In [Service Jobs](../maarg/service-jobs.md), use the order ID to find the wait message: `Order <id> has an item whose product has no NetSuite product id.` The run's **Waiting** total is not specific to one SKU.
+2. In [Entity Inspection](../maarg/entity-inspection.md), check `GoodIdentification` for the product ID on each order line. Confirm an in-date `NETSUITE_PRODUCT_ID` on the **variant**, not just the parent. The value is the NetSuite item's internal ID, not the SKU or Shopify variant ID. A missing mapping does not show whether the item exists in NetSuite. For a bundle, have the catalog owner confirm the intended item or kit before mapping it.
+3. After the approved mapping is in place, follow one order through [System Messages](../maarg/system-messages.md) and the NetSuite result. Match the source order and the intended item and quantity. If the order already exists in NetSuite, reconcile its ID instead of resending it. Check the normal scheduled run before considering any manual replay.
