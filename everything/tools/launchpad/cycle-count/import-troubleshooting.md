@@ -8,7 +8,7 @@ description: >-
 
 Use this guide when creating approved counts from a CSV or investigating a recount upload that appears to have failed. Selecting a file, submitting it, processing its system message, and making the intended count available to a store are separate stages.
 
-This is the Cycle Count App's OMS bulk-upload flow. The steps are source-verified against Cycle Count App v5.2.1 and Poorti v3.3.3; they have not been exercised together in an authenticated runtime. Confirm the installed versions and configured field mapping before applying them.
+This is the Cycle Count App's OMS bulk-upload flow. The original import steps were checked against Cycle Count App v5.2.1 and Poorti v3.3.3. The upload and first-scan checks below were also verified in the Cycle Count App v5.4.3 source. They have not been exercised together in an authenticated runtime. Confirm the installed versions and configured field mapping before applying them.
 
 For an approved integration that sends files directly, use [Cycle Count HTTPS File Intake](https-import.md). That route consumes service CSV headers directly and requires separate message correlation and count verification.
 
@@ -40,11 +40,21 @@ An exported count-results report is not the bulk-upload template. First [verify 
 | `External Facility ID` | An alternative identifier resolved against the facility's external ID. When an internal Facility ID is supplied, it takes precedence. Ask support to resolve ambiguous or conflicting mappings before submission. |
 | `Start date` and `Due date` | Use `MM-dd-yyyy HH:mm:ss`, for example `10-15-2026 08:00:00` (Poorti v3.6.0+ also accepts `MM/dd/yyyy` spreadsheet forms with time, with or without seconds). The importer uses the facility's configured time zone when available; without it, dates use the server default time zone. Confirm the zone, check that the due date does not precede the start date, and verify the resulting dates. |
 
-`Product SKU` also offers `Skip`. Do not use it for a directed SKU recount just to clear the required-mapping check. The backend can create a count/session without requested product rows when no product identifier is supplied; that is not proof that the intended product list was accepted. A hard count needs its own approved scope.
+`Product SKU` also offers `Skip`. Do not use it for a directed SKU recount just to clear the required-mapping check. The backend can create a count/session without requested product rows when no product identifier is supplied; that is not proof that the intended product list was accepted. For a hard count with no preloaded item list, explicitly map `Count Type` to a column containing `HARD_COUNT`, map the intended facility, and select `Skip` for `Product SKU`. A blank or unmapped type becomes `DIRECTED_COUNT` in the reviewed app; skipping the SKU does not change the count type.
 
 **Names and duplicate rows matter.** In the reviewed importer, a row can reuse a count with the same name and facility while that count is in Created status, then append items to its associated session. Product additions are not deduplicated. A repeated file or repeated row can therefore add duplicate requested products. If the earlier count has moved beyond Created, the same name is not a guarantee that a later upload will update it. Changing a filename is not a duplicate-prevention strategy.
 
 The importer also does not use a repeated row to revise an existing count's dates or type. Use the supported correction agreed with the count owner instead of uploading altered metadata and assuming it replaced the original.
+
+## If The Browser Rejects The CSV
+
+If `Please upload a valid csv to continue` appears as soon as you choose the file, before the mapping screen opens, the app could not read the selected file. It has not submitted that selection to OMS. This message does not identify the exact problem with the file.
+
+1. Download a fresh template from `Draft bulk`. Export the intended worksheet as a CSV, not as an Excel workbook renamed to end in `.csv`.
+2. Check that the CSV has a header and at least one data row, that each row has the expected columns, and that any commas inside a value are quoted. Preserve leading zeros in identifiers.
+3. Select the corrected file and confirm that field mapping opens. If anyone already selected `Submit` on an earlier attempt, [find that upload](#find-an-existing-upload) before submitting again.
+
+If you have a row in `Recently uploaded counts`, troubleshoot that exact upload instead. A `pending` row is not the same as a browser parse failure: check its status and error history before changing the file or trying again.
 
 ## Control Product Display Order
 
@@ -99,6 +109,13 @@ Do not close the investigation merely because a message is processed or a toast 
 
 If the count exists but submitted session quantities are missing or stale in Track progress, use [Cycle Count submission and progress troubleshooting](submission-troubleshooting.md) before creating another recount or marking items out of stock. Import success, session synchronization, and inventory review are separate results.
 
+## If The Store Can Open The Count But Cannot Scan
+
+1. Confirm the store associate is in the store counting view, not the admin count setup or preview. Check the selected facility and the count's name, type, and labeled `Start date` and `Due date`. The store card also shows the date the record was created beneath its title; do not mistake that for the scheduled date.
+2. Open the intended count. If it has not started, choose `Start counting` when available. A future start can disable that action for users without permission to start early. If an existing session opens automatically, verify it is the right one; otherwise open the intended session, or use `New session` if the count owner expects one. In the session, use `Start counting` or `Resume counting` if shown.
+3. Distinguish a scanner that puts no value in the input from a scan listed under `Unmatched`. An unmatched entry means the session captured a value but did not associate it with a product. Have support compare the exact scanned value (including any leading zeros) with the product identifier the app uses for barcode lookup in that store's OMS. A printed SKU and a configured barcode are not necessarily the same identifier.
+4. If a counted item is still unmatched, preserve the session and tell support the facility, count and session IDs, exact scan value, expected product identifier type, and whether the value appears in `Unmatched`. Do not recreate the count, repeatedly scan the same item to see whether it matches, or clear browser storage to test it.
+
 ## Choose A Bounded Correction
 
 For an already-created count, use [Cycle Count Corrections And Recounts](correction-troubleshooting.md) to distinguish review edits, product/session removal, Assigned cancellation, additional sessions and a separate recount. Establish the persisted scope before choosing any action.
@@ -124,4 +141,4 @@ Source checked October 8, 2026:
 - Poorti v3.3.3 import services, REST contract, and message-type definition. Its importer consumes the CSV through the system-message path; do not assume the generic Data Manager log/cancellation procedure applies to this upload.
 - Latest distribution by publication time at this check: Maarg v6.3.9, published October 8 at 13:34:59 UTC. Its active manifest pins Poorti v3.3.3. XML-commented entries were excluded. Semver-higher v6.4.2 was published earlier and pins Poorti v3.4.1; it does not replace this guide's checked backend baseline.
 
-Standalone releases, distribution inclusion, configured route, and installed versions are separate facts. A read-only demo check reached sign-in only. No file was uploaded, cancelled, retried, or processed; no count, inventory, or store-readiness outcome was runtime-verified. Screenshots are omitted because no suitable authenticated example was inspected. Remaining verification requires an approved synthetic fixture covering success, invalid input, uncertain submission, duplicate prevention, and store availability.
+The December 8 follow-up checked [v5.4.3 bulk upload](https://github.com/hotwax/inventory-count/blob/v5.4.3/src/views/BulkUpload.vue), [the store count card](https://github.com/hotwax/inventory-count/blob/v5.4.3/src/views/Count.vue), and [the counting session](https://github.com/hotwax/inventory-count/blob/v5.4.3/src/views/SessionCountDetail.vue). The separate Maarg v6.3.38 manifest includes Poorti v3.3.15 in the OMS suite, but does not pin the Cycle Count frontend. Standalone releases, distribution inclusion, configured route, and installed versions are separate facts. A read-only demo check reached sign-in only. No file was uploaded, cancelled, retried, or processed; no count, inventory, or store-readiness outcome was runtime-verified. Screenshots are omitted because no suitable authenticated example was inspected. Remaining verification requires an approved synthetic fixture covering success, invalid input, uncertain submission, duplicate prevention, and store availability.
