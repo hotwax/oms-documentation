@@ -153,3 +153,7 @@ Prioritized remaining work:
 4. Consumer-guide version qualifications and screenshot recapture remain separate from this publication branch. The [Products update #1921](https://github.com/hotwax/oms-documentation/pull/1921) removes the stale workbench illustration; [product details](https://github.com/hotwax/oms-documentation/blob/df78e2e3e6479986e47c333f88b50f1d6cf47b75/documents/retail-operations/.gitbook/assets/product-details.png) and [Products settings](https://github.com/hotwax/oms-documentation/blob/df78e2e3e6479986e47c333f88b50f1d6cf47b75/documents/retail-operations/.gitbook/assets/products-settings.png) still require installed-build screenshot review. Do not replace them with unverified images or claim runtime acceptance of merged product-source changes.
 
 This business-guide update leaves all 26 merged platform families unchanged.
+
+## Cycle Count Backfill: December 8, 2026
+
+The [Cycle Count import guide](../launchpad/cycle-count/import-troubleshooting.md) adds checks for a CSV rejected before submission, a SKU-free hard count, and the handoff from an assigned count to the first store scan. The Cycle Count v5.4.3 source was checked; Maarg v6.3.38 separately includes Poorti v3.3.15 in its active OMS suite. The cloud demo reached sign-in only. Installed versions, upload processing, and scan outcomes remain unverified; no new screenshots were added. This update does not change the count of platform workflow families.
