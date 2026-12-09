@@ -57,6 +57,8 @@
   * [Transfers App](administration/user-permissions/transfers-app.md)
 * [Anonymize Customer Data](administration/delete-customers.md)
 * [SOLR Indexing](administration/solr-indexing.md)
+* [Tathya](administration/tathya/README.md)
+  * [Create and manage datasets](administration/tathya/create-and-manage-datasets.md)
 * [Data Manager](administration/data-manager/README.md)
   * [Configuration options](administration/data-manager/configuration-options.md)
   * [Import from an SFTP](administration/data-manager/ftp-import-job.md)
