@@ -65,7 +65,7 @@ All reviewed backend versions can skip CSV generation when no counts match the r
 
 ### Error Or No File Appears In A Newer Build
 
-This branch describes source at app commit `bbe2f269b653285302ac1ee88fce010285af90cc`, merged after v5.2.1. At this guide's October 6 release check, v5.2.1 remained the newest published app release. Do not assume these controls are installed from the backend's version or a merged pull request.
+These controls were added after v5.2.1 and are present in the published Cycle Count App v5.4.3 source. Confirm the installed app version; a backend upgrade alone does not add these controls.
 
 - `Error` appears for `SmsgError`, or for `SmsgProduced` with a failure count greater than zero. This records a failed attempt; it does not by itself establish the cause or whether another attempt is scheduled.
 - For an Error row, select the red alert control (`View error`). The `Export error` dialog shows the selected message ID and the most recent returned error text and timestamp. It is an inspection control, not a retry.
@@ -115,6 +115,18 @@ The reviewed output contains count and facility references, product identifiers,
 
 If the report reflects unexpected counted quantities, first use [Cycle Count submission and progress troubleshooting](submission-troubleshooting.md) to reconcile saved session items and review decisions. Generating another report does not repair an uncertain count submission.
 
+## If The Same SKU Appears More Than Once
+
+One export can contain multiple closed counts for the same facility. The same SKU can have a different starting or counted quantity in each count. First identify which count each row belongs to; do not sum the rows or remove duplicates by SKU alone.
+
+1. In `Closed`, select the intended `Facility`. Open `More filters`; set `Closed after` and `Closed before` to the intended closing date for a single day, then select `Apply`. Use the date the count actually closed, not its creation date, due date, or the day the file was downloaded.
+2. Open the intended count in the filtered list and note its ID. Check the count name, facility, and closed date. If more than one count closed at the facility that day, use the ID to identify the intended count; neither the date nor a search match guarantees a one-count export.
+3. Open the matching request in `Export history`. In the CSV, filter `workEffortId` to the count ID; then check `facilityId`, `closedDate`, and the item identifier. Compare `systemQuantity` and `countedQuantity` with that count's details, not with today's live stock.
+
+For example, if a SKU appears in two different `workEffortId` values, keep the row from the intended count for that comparison. If rows still appear duplicated within the same count and item, preserve the rows and ask support to compare the saved sessions and review decisions before applying an adjustment or starting a recount.
+
+The date filters do not change a previously requested export. If the saved file has the wrong scope and you need an approved replacement, request it from `Closed` with the intended filters and use the new request's ID and time to identify it in `Export history`.
+
 ## Escalation Checklist
 
 Send the minimum necessary details through the approved private support channel:
@@ -130,7 +142,9 @@ Do not attach full inventory exports, user identifiers, private file paths, cred
 
 ## Verification And Limitations
 
-Source checked on October 6, 2026:
+The December follow-up verified date inputs, count IDs and history controls in [Cycle Count App v5.4.3](https://github.com/hotwax/inventory-count/blob/v5.4.3/src/views/Closed.vue#L84-L105) and CSV columns in [Poorti v3.3.16](https://github.com/hotwax/hotwax-poorti/blob/v3.3.16/service/co/hotwax/cycleCount/InventoryCountServices.xml#L784-L884). The [Maarg v6.3.40 manifest](https://github.com/hotwax/hotwax-maarg-docker-config/blob/v6.3.40/myaddons.xml) includes Poorti v3.3.16 in its OMS suite and does not pin the Cycle Count frontend. The demo reached sign-in only; no installed pairing or export was verified.
+
+Original source checks on October 6, 2026:
 
 - Cycle Count App [v5.2.1](https://github.com/hotwax/inventory-count/releases/tag/v5.2.1), commit `031fe43c6427005babad591379c6147aa303c7d6`: [Closed-page request](https://github.com/hotwax/inventory-count/blob/031fe43c6427005babad591379c6147aa303c7d6/src/views/Closed.vue), [Export History labels and download](https://github.com/hotwax/inventory-count/blob/031fe43c6427005babad591379c6147aa303c7d6/src/views/ExportHistory.vue), [REST calls](https://github.com/hotwax/inventory-count/blob/031fe43c6427005babad591379c6147aa303c7d6/src/composables/useInventoryCountRun.ts), and [view permissions](https://github.com/hotwax/inventory-count/blob/031fe43c6427005babad591379c6147aa303c7d6/src/authorization/actions.ts).
 - Later [Export History source](https://github.com/hotwax/inventory-count/blob/bbe2f269b653285302ac1ee88fce010285af90cc/src/views/ExportHistory.vue) and [error-detail REST call](https://github.com/hotwax/inventory-count/blob/bbe2f269b653285302ac1ee88fce010285af90cc/src/composables/useInventoryCountRun.ts): conditional Error/No file labels, latest-error dialog, and inconclusive empty/error response. This is a merged source snapshot, not a published app release or deployment claim.
