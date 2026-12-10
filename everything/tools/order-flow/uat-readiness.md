@@ -46,6 +46,21 @@ Also inspect:
 
 Do not change safety stock, reset inventory, add stock, or broaden facility membership merely to force a passing result. If a prerequisite is wrong, record it and have the responsible owner approve a corrected test setup.
 
+## Check A Temporary Facility Pause
+
+Use this scenario when a location should stop receiving new fulfillment work without making its online stock unavailable. In **Order Routing Rules > Sourcing > Shipping > Facility**, inspect the facility's capacity chip. **No Capacity** sets a zero limit on new allocations. It is not a stock adjustment or a change to which facilities contribute online inventory. A customer may still be able to order an item that only the paused facility stocks.
+
+In an approved test environment, have the authorized operator run this sequence:
+
+1. Use a test SKU with sellable stock at only the target location and no other eligible source. Capture its OMS ATP and storefront availability, the active routing rules, the facility's current capacity, and one already assigned test order if available.
+2. Set the test facility to **No Capacity**. Verify that storefront availability is unchanged before placing an order. Then trace a new test order through the rules. Confirm it is not assigned to the paused location and follow the configured unavailable-item action. An order waits only if that action sends it to a holding queue; do not assume a particular queue or retry schedule.
+3. Verify that the previously assigned order did not move as part of the pause. Handle existing assignments separately.
+4. Record who will restore the prior capacity, when, and in which time zone. Do not assume a configured zero resets at midnight. After restoring capacity, observe the next eligible scheduled attempt and check that the waiting order is assigned once. Record the routing run and resulting assignment before considering another attempt.
+
+If a later rule uses an **ignore facility order limit** filter, test it separately: compare a used-up custom cap greater than one with **No Capacity** and a custom cap of one. In the reviewed routing selector, the filter ignores the running usage count but zero and one remain ineligible. Confirm this on the installed version and rule path before relying on it. A routing result or holding queue does not by itself confirm the store's fulfillment deadline or its automatic cancellation policy.
+
+For read-only checks, compare the saved capacity, configured rule and dated run in [Order Routing Run Diagnostics](../maarg/order-routing-runs.md). Do not use **Run now**, adjust stock, or change facility-group membership to diagnose a pause.
+
 ## 4. Trace The Test Across Stages
 
 | Stage | Evidence To Check | What It Does Not Prove |
