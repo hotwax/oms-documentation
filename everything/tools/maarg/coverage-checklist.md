@@ -22,6 +22,10 @@ The cloud demo reached sign-in, so no authenticated queue, installed pairing, ca
 
 Remaining priorities: verify a synthetic cancelled/reassigned queue and partial shipment read on an approved installed pairing; backfill fresh-read checks for Receiving App v4.2.2 history after an uncertain receipt, because reopening its dialog can show previously loaded data and a failed history fetch can appear empty; confirm receiving-history product-name changes against release and installation evidence; retain the existing export/import runtime and consumer-screenshot backlog.
 
+## Temporary Fulfillment Capacity Backfill: December 9, 2026
+
+The proposed [routing UAT readiness addition](../order-flow/uat-readiness.md#check-a-temporary-facility-pause) separates pausing new facility assignments from storefront stock, and checks the configured holding action, existing allocations, reopening ownership, and the next scheduled assignment. The capacity and override distinction was checked against the released Order Routing v2.3.0 selector and the public capacity guide. Maarg distribution v6.3.40 declares Order Routing v2.3.0; that association does not establish any tenant's installed version. The hosted demo reached sign-in only. No authenticated capacity control, test order, runtime trace, or screenshot was obtained. Remaining: an approved isolated pause/reopen test, including an exhausted cap above one versus a cap of one. The platform coverage count is unchanged.
+
 ## How Coverage Is Counted
 
 - Count a coherent workflow once. A parent screen, list, detail page, and dialog do not become four separate documentation gaps.
