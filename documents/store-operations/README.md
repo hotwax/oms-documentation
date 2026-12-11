@@ -33,16 +33,17 @@ Launchpad groups applications by the work they support.
 
 Use these applications to manage order fulfillment workflows:
 
+* **Order Manager:** Assess order flow, investigate exceptions, and complete order-management work
 * **BOPIS (Buy Online, Pick Up In Store):** Hand over store pickup orders to customers
 * **Fulfillment:** Pick, pack, and ship orders assigned to a store
 * **Pre-Orders:** Manage pre-orders and backorders that use planned future inventory
 
 #### Workflow
 
-Use these applications to manage inventory availability, scheduled jobs, and order routing:
+Use these applications to manage scheduled jobs, products, and order routing:
 
-* **Available to Promise:** Manage the inventory available to sell
 * **Job Manager:** Schedule and monitor jobs
+* **Products:** Find catalog records, edit product setup, repair common data gaps, and review recent product updates
 * **Order Routing:** Configure how orders are routed to fulfillment locations
 
 #### Inventory
@@ -55,11 +56,8 @@ Use these applications to receive, count, and move inventory:
 
 #### Administration
 
-Use these applications to manage data, users, facilities, and company configuration:
+Use these applications to manage company configuration:
 
-* **Import:** Import inventory and purchase orders
-* **Users:** Create and manage users
-* **Facilities:** Manage stores, warehouses, and their fulfillment settings
 * **Company:** Manage company configuration
 
 ***
