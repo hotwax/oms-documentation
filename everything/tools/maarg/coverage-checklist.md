@@ -22,6 +22,10 @@ The cloud demo reached sign-in, so no authenticated queue, installed pairing, ca
 
 Remaining priorities: verify a synthetic cancelled/reassigned queue and partial shipment read on an approved installed pairing; backfill fresh-read checks for Receiving App v4.2.2 history after an uncertain receipt, because reopening its dialog can show previously loaded data and a failed history fetch can appear empty; confirm receiving-history product-name changes against release and installation evidence; retain the existing export/import runtime and consumer-screenshot backlog.
 
+## Transfer Receipt Quantity Review
+
+[Investigate Receiving Discrepancies](../launchpad/receiving/README.md#receive-and-complete-shows-only-a-few-lines) now explains why the completion flow can show only lines without a current receipt quantity, how to return to all open items without submitting, and when to use the partial-receiving process instead of closing. This is source-verified in Receiving App v4.2.2; authenticated visual confirmation, installed version pairing, and synthetic partial and final receipt outcomes remain unverified. The platform workflow count is unchanged.
+
 ## How Coverage Is Counted
 
 - Count a coherent workflow once. A parent screen, list, detail page, and dialog do not become four separate documentation gaps.
