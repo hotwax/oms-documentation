@@ -24,7 +24,7 @@ Once signed in, selecting any app card on the home page automatically authentica
 In the `OMS instance URL` field, enter just the part before `.hotwax.io`. For example, if your instance is `company-name.hotwax.io`, enter `company-name`. The system automatically constructs the full instance URL. If you don't know your instance name, contact your system administrator.
 {% endhint %}
 
-If you select an app card without signing in first, the app redirects you back to the Launchpad login page to complete authentication before you can access it.
+If you select an app card without signing in first, the app shows its own login page. Sign in there before you can access the app.
 
 ---
 
@@ -44,7 +44,6 @@ Applications on the Launchpad are organized into the following categories:
 
 | App | Description |
 |---|---|
-| **Available to Promise** | Enables merchandisers to configure rules for computing and publishing available inventory to sales channels. |
 | **Job Manager** | Helps operations teams monitor service health, manage job schedules, investigate files and messages, and build data exports. |
 | **Order Routing** | Enables merchandisers to configure order routing rules that determine how and where orders are fulfilled. |
 
@@ -60,9 +59,6 @@ Applications on the Launchpad are organized into the following categories:
 
 | App | Description |
 |---|---|
-| **Import** | Enables users to import inventory and purchase orders. |
-| **Users** | Allows businesses to create and manage users within HotWax Commerce OMS. |
-| **Facilities** | Assists businesses in managing multiple facilities like stores and warehouses, including facility details and fulfillment options. |
 | **Company** | Enables administrators to manage company-level configurations, product stores, and Shopify shop connections. |
 
 ---
@@ -78,7 +74,7 @@ Each app on the Launchpad can be launched in three different environments:
 | **UAT (User Acceptance Testing)** | Select the bottom-right icon on the app card. |
 
 {% hint style="info" %}
-Some apps, such as Available to Promise, Order Routing, and Company, require a Maarg instance to be configured. Maarg is HotWax Commerce's API and routing management platform. If Maarg is not configured, these apps will display a `Not configured` badge and will be inaccessible.
+Some apps, such as Order Routing and Company, require a Maarg instance to be configured. Maarg is HotWax Commerce's API and routing management platform. If Maarg is not configured, these apps will display a `Not configured` badge and will be inaccessible.
 {% endhint %}
 
 ---
