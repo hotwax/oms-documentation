@@ -24,7 +24,7 @@ Once signed in, selecting any app card on the home page automatically authentica
 In the `OMS instance URL` field, enter just the part before `.hotwax.io`. For example, if your instance is `company-name.hotwax.io`, enter `company-name`. The system automatically constructs the full instance URL. If you don't know your instance name, contact your system administrator.
 {% endhint %}
 
-If you select an app card without signing in first, the app redirects you back to the Launchpad login page to complete authentication before you can access it.
+If you select an app card without signing in first, the app shows its own login page. Sign in there before you can access the app.
 
 ---
 
