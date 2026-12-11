@@ -12,13 +12,20 @@ Use Fast Travel to move from one HotWax Commerce app to another without returnin
 2. Press `Cmd+K` on Mac or `Ctrl+K` on Windows and Linux.
 3. Type in the `Jump to app…` search box to narrow the list.
 
+<figure><img src=".gitbook/assets/fast-travel/fast-travel-app-list.png" alt="Fast Travel panel with the Jump to app search box and the list of HotWax Commerce apps, with the current app marked Current"><figcaption><p>Press Cmd+K or Ctrl+K to open the list of apps. The app you are in is marked Current.</p></figcaption></figure>
+
+
 The shortcut works from any page in the app. Press it again or Esc to close Fast Travel.
 
 ## Choose an app
 
-You can search for apps using the app name, its description, and its short name. The first app in the filtered list is highlighted.
+You can search for apps using the app name, its description, or its short name. The first app in the filtered list is highlighted.
 
 The app you are in is marked `Current`. You cannot select it.
+
+
+<figure><img src=".gitbook/assets/fast-travel/fast-travel-search-results.png" alt="Fast Travel panel filtered by the search term routing, showing Order Routing as the highlighted result"><figcaption><p>Type part of an app name to filter the list.</p></figcaption></figure>
+
 
 ## Use the keyboard
 
