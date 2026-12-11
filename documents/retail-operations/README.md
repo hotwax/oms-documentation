@@ -31,8 +31,9 @@ Shows how apps are categorized on basis of their characteristics.
 
 #### Orders
 
-This category revolves around managing the orders using the three apps: BOPIS, Pre-Order Management and Fulfillment.
+This category revolves around managing the orders using the four apps: Order Manager, BOPIS, Pre-Order Management and Fulfillment.
 
+* **Order Manager:** Assess order flow, investigate exceptions, and complete order-management work.
 * **BOPIS (Buy Online, Pickup In-Store)** HotWax Commerce’s BOPIS app enables users to handover store pick-up orders to customers.
 * **Pre-Order Management** HotWax Commerce’s Pre-Order Management app enables users to manage pre-orders and backorders, with planned future inventory to fulfill the orders.
 * **Fulfillment** HotWax Commerce's Fulfillment app enables users to pick, pack, and ship orders brokered to the stores from the OMS.
@@ -43,22 +44,21 @@ This category covers the apps used to manage automated retail workflows.
 
 * **Threshold Management** HotWax Commerce’s Threshold Management app enables merchandisers to set inventory thresholds for a group of products.
 * **Job Manager:** Review operational health, manage service-job schedules and parameters, monitor files and messages, and build data exports.
-* **Import** HotWax Commerce’s Import app enables users to import inventory and purchase orders.
+* **Products:** Find catalog records, edit product setup, repair common data gaps, and review recent product updates.
+* **Order Routing:** Enables merchandisers to configure order routing rules that determine how and where orders are fulfilled.
 
 #### Inventory
 
-This category revolves around managing the inventory using the three apps: Receiving, Cycle Count and Picking.
+This category revolves around managing the inventory using the two apps: Receiving and Cycle Count.
 
 * **Receiving** HotWax Commerce’s Receiving app enables users to manage incoming shipments, purchase orders, and return orders.
 * **Cycle Count** HotWax Commerce’s Cycle Count app enables stock associates to count the store’s inventory, and reconcile systematic and physical inventory.
-* **Picking** HotWax Commerce’s Picking app enables the fulfillment team to efficiently pick order items during order fulfillment.
 
 #### Administration
 
-This category revolves around managing users and facilities using the two apps: User Management, and Facilities.
+This category revolves around setting up and maintaining your HotWax Commerce OMS using the Company app.
 
-* **User Management** HotWax Commerce’s User Management app allows businesses to create and manage users within the HotWax Commerce OMS.
-* **Facilities** HotWax Commerce’s Facilities app assists businesses in overseeing multiple facilities like stores and warehouses, and managing attributes like facility details and fulfillment options for each facility.
+* **Company:** Enables administrators to manage company-level configurations, product stores, and Shopify shop connections.
 
 ***
 
