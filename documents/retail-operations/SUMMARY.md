@@ -1,6 +1,7 @@
 # Table of contents
 
 * [Launchpad](README.md)
+* [Fast Travel](fast-travel.md)
 
 ## Workflow
 
