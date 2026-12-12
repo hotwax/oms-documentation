@@ -63,6 +63,16 @@ If more units are expected later, the operator should use the approved partial-r
 
 Purchase orders have their own `Receive` and `Receive And Close` actions. Do not apply transfer-order closing instructions to purchase orders or returns.
 
+### Receive And Complete Shows Only A Few Lines
+
+In Receiving App v4.2.2, **Receive and complete** can narrow the **Open** tab to lines that still need a quantity for this receipt. If the app shows **To close this order, enter the actual quantity received or enter '0' if the item was not received**, it is asking for input before submission. It has not saved a receipt at that step. Lines you already entered may be hidden from that view, not removed from the transfer.
+
+1. Match each visible line against the units physically present in this delivery. Scan those units or enter the actual quantity if your store allows manual entry. Compare the line identifier and quantity; the same SKU can appear on more than one line.
+2. Use **Back to open items** (or **Back to all items** on the **All** tab) to leave the narrowed view. This keeps the quantities you entered and does not post a receipt. Do not scan already-entered units again just because their lines were hidden.
+3. If more units are expected, go **Back** to the full list first. The narrowed view can disable both **Save progress** and **Receive and complete** while a visible quantity is blank. In the full list, leave the in-transit lines blank and use **Save progress** for the units that arrived. Fully received lines can close automatically. Do not enter zero just to enable a button. Use zero only when no units arrived for the line and the operator is authorized to finish the transfer. Review any discrepancies before confirming completion.
+
+For example, if you entered one unit on the first line and a second line is still blank, **Receive and complete** can show only the second line. If that unit is still in transit, go **Back** first, confirm your first entry is still there, and save that unit without closing the transfer. If a submission already started or its outcome is unclear, follow [the uncertain receipt checks](#a-receive-action-failed-or-timed-out) before trying again.
+
 ### When The App Shows Shipment And Box Filters
 
 The separately reviewed later source provides `All shipments` and individual box filters; these controls are absent from v4.2.2. Where the installed build supports them, a box filter narrows the pending lines shown, while entered quantities remain totals for the current receipt across boxes. Selecting another box does not create a separate quantity counter for the same order line.
