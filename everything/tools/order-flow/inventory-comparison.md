@@ -48,6 +48,18 @@ Keep unavailable data separate from zero. A blank quantity, loading failure, or 
   - **Check now:** In the event dialog, **Current Shopify inventory > Check now** reads **Available**, **On hand**, **Incoming**, and **Committed** (not Reserved or Unavailable).
 - **Negative physical QOH resets (`reset#InventoryQoh`):** Shopify connector v4.6.6 capped outgoing `on_hand` sets at `0`. Connector **v4.6.7** sends two separate calls for negative QOH targets: first an absolute `on_hand` set to `0`, then a signed `available` delta adjustment (e.g. `-3`) only for targets retained after the first call succeeds. Both responses must succeed for Shopify On hand to reach negative QOH.
 
+### Check Whether A Physical Inventory Reset Deferred A Product
+
+A physical inventory reset sets Shopify **On hand** at a mapped location. A location adjustment applies a change to the balance already there. If the change is already reflected in OMS but still waiting to reach Shopify, resetting first can count it twice. For example, a reset that sets Shopify to 5 followed by an already queued +2 can leave Shopify at 7 even though OMS is still at 5.
+
+1. In **Company > Shopify > [connection] > Inventory sync**, open **Physical inventory events**. Match the exact variant and Shopify location. Check whether the adjustment is waiting to batch, waiting to send, or already sent. If a transfer is involved, also check whether the Shopify shipment or receipt is confirmed. A queue entry is not proof Shopify applied it; an older event may be outside the monitor's loaded history.
+2. Ask the integration owner to compare the adjustment record with the corresponding reset job or System Message. In the Shopify connector version reviewed below, the reset skips a product and location with an unconfirmed shipment or receipt that can change stock, or a nonzero physical adjustment that is still unsent. Other eligible products can update even when the reset reports that some were deferred.
+3. After the pending adjustment or transfer is confirmed, check the next reset result or the original reset window and read back **On hand** for that location in both systems. Record **Available** and **Committed** separately and check for intervening transactions. The guard checks before sending, so it can miss a change that starts between that check and the Shopify write.
+
+Do not run a second reset, replay an adjustment, or change Shopify stock just to clear a waiting status. If the difference remains, collect the variant, location, before-and-after quantities, event reference and timestamps, then share those with the integration owner for review.
+
+_This behavior was verified in Shopify connector v4.7.0 source. Earlier releases and backports can differ. Confirm the installed version and reset path; this is not a live test._
+
 ### Shared Sellable Availability Across Businesses
 
 When sibling businesses are expected to sell the same stock, distinguish recorded ownership, physical location, and sellable eligibility. Two channel views of one physical pool do not represent two receipts or twice the stock. Reconcile the underlying physical stock once, then compare each view separately; do not sum overlapping availability totals.

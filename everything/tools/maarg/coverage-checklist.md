@@ -109,6 +109,10 @@ The complete related product-operation and console pages were read, and their ni
 
 Product-import PR #1915 is merged in the October 12 snapshot, alongside PRs #1912 and #1913. Next priorities: approved runtime checks for Draft and archived/custom-filter cases, targeted partial or unknown outcomes, products with more than 250 variants, identifier conflicts, and safe count/receiving corrections. Fulfillment-queue diagnosis is covered by the separate draft PR #1918. Reports remain leads rather than reproduced defects.
 
+## Physical Shopify Inventory Reset Backfill: December 11, 2026
+
+The [inventory comparison guide](../order-flow/inventory-comparison.md#check-whether-a-physical-inventory-reset-deferred-a-product) now explains how to distinguish a pending physical adjustment, a deferred reset and products that already updated. Source reviewed: Shopify connector v4.7.0. Maarg v6.7.0 declares connector v4.7.0; the more recently published Maarg v6.6.12 declares v4.6.9. Neither manifest proves installed runtime behavior. Still to verify in staging: one deferred product and one unaffected product in the same window, followed by reconciliation after the adjustment is sent.
+
 ## Verification Standard For Future Updates
 
 A workflow is ready to call **runtime-verified** only when its actual steps, resulting state, and meaningful failure case have been checked in an appropriate environment. Otherwise label it **source-verified** or **UI-observed**, state the runtime version, and describe exactly what remains untested. Never create production data, rerun an integration, change access, alter a schema, or expose private information solely to obtain a screenshot.
